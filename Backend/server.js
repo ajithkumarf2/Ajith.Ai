@@ -10,8 +10,7 @@ import userRouter from './routes/userRoutes.js'
 const app = express()
 
 //Connect Cloudinary
-await connectCloudinary()
-
+connectCloudinary()
 
 //Install middleware 
 app.use(cors())
@@ -26,12 +25,12 @@ app.use(requireAuth())
 app.use('/api/ai', aiRouter)
 app.use('/api/user', userRouter)
 
-//Create Port
-const PORT = process.env.PORT || 3000;
-
-//Run port in terminal
-app.listen(PORT, () => {
-    console.log('Server is running on port', PORT)
-})
+//Start server only in local dev (not on Vercel serverless)
+if (process.env.NODE_ENV !== 'production') {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log('Server is running on port', PORT)
+    })
+}
 
 export default app;
