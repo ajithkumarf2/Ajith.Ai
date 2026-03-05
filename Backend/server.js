@@ -27,11 +27,11 @@ app.use('/api/ai', aiRouter)
 app.use('/api/user', userRouter)
 
 //Create Port
-const PORT = process.env.PORT || 3000;
+// const PORT = process.env.PORT || 3000;
 
-//Run port in terminal
-app.listen(PORT, () => {
-    console.log('Server is running on port', PORT)
-})
+// //Run port in terminal
+// app.listen(PORT, () => {
+//     console.log('Server is running on port', PORT)
+// })
 
 export default app;
