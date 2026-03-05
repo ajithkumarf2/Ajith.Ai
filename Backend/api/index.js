@@ -1,11 +1,3 @@
-import express from "express";
-
-const app = express();
-
-app.get("/", (req, res) => {
-  res.json({
-    message: "Ajith AI Server Running 🚀"
-  });
-});
+import app from '../server.js';
 
 export default app;
