@@ -19,7 +19,7 @@ app.use(express.json())
 app.use(clerkMiddleware())
 
 //Routes (API call)
-app.get('/' , (req,res)=>res.send('Server is Live!'))
+app.get('/', (req, res) => res.send('Server is Live!'))
 
 //Protected Routes
 app.use(requireAuth())
@@ -30,6 +30,8 @@ app.use('/api/user', userRouter)
 const PORT = process.env.PORT || 3000;
 
 //Run port in terminal
-app.listen(PORT, ()=>{
+app.listen(PORT, () => {
     console.log('Server is running on port', PORT)
 })
+
+export default app;
