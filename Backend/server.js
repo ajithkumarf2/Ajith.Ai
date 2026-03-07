@@ -6,32 +6,26 @@ import aiRouter from './routes/aiRoutes.js'
 import connectCloudinary from './configs/cloudinary.js'
 import userRouter from './routes/userRoutes.js'
 
-//Install express
 const app = express()
 
-//Connect Cloudinary
-await connectCloudinary()
+// Connect Cloudinary
+connectCloudinary().catch(console.error)
 
-
-//Install middleware 
+// Middleware
 app.use(cors())
 app.use(express.json())
 app.use(clerkMiddleware())
 
-//Routes (API call)
-app.get('/', (req, res) => res.send('Server is Live!'))
+// Test route
+app.get('/', (req, res) => {
+  res.send('Server is Live!')
+})
 
-//Protected Routes
+// Protected Routes
 app.use(requireAuth())
 app.use('/api/ai', aiRouter)
 app.use('/api/user', userRouter)
 
-//Create Port
-const PORT = process.env.PORT || 3000;
+// ❌ REMOVE app.listen()
 
-//Run port in terminal
-app.listen(PORT, () => {
-    console.log('Server is running on port', PORT)
-})
-
-export default app;
+export default app
