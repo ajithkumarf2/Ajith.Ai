@@ -8,6 +8,7 @@ import userRouter from './routes/userRoutes.js'
 
 //Install express
 const app = express()
+// Force reload on tool change
 
 //Connect Cloudinary
 await connectCloudinary()

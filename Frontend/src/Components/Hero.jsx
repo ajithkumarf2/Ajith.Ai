@@ -30,6 +30,7 @@ const Hero = () => {
       <div className='flex items-center gap-4 mx-auto text-gray-600 mt-8'>
         <img src={assets.user_group} alt="" className='h-9'/> Trusted by 10k+ people
       </div>
+
     </div>
   )
 }

@@ -1,121 +1,198 @@
-import { Edit, Sparkles } from 'lucide-react'
+import { Sparkles, Copy, Download, ArrowRight, FileText, Image, Film } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
 import toast from 'react-hot-toast';
 import Markdown from 'react-markdown';
+import { useNavigate } from 'react-router-dom';
 
 axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 
 const WriteArticle = () => {
+    const navigate = useNavigate();
+    const articleLength = [
+        { length: 800, text: 'Short' },
+        { length: 1200, text: 'Medium' },
+        { length: 1600, text: 'Long' }
+    ]
 
-  const articleLength = [
-    {length: 800, text: 'Short (500-800 words)'},
-    {length: 1200, text: 'Medium (800-1200 words)'},
-    {length: 1600, text: 'Long (1200+ words)'}
-  ]
+    const [selectedLength, setSelectedLength] = useState(articleLength[0])
+    const [input, setInput] = useState('')
+    const [loading, setLoading] = useState(false)
+    const [content, setContent] = useState('')
 
-  const [selectedLength, setSelectedLength] = useState(articleLength[0])
-  const [input, setInput] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [content, setContent] = useState('')
+    const { getToken } = useAuth()
 
-  //Pass the token
-  const {getToken} = useAuth()
+    const onSubmitHandler = async (e) => {
+        e.preventDefault();
+        try {
+            setLoading(true)
+            const prompt = `Write an article about ${input} in ${selectedLength.text} length`
+            const { data } = await axios.post('/api/ai/generate-article', {
+                prompt,
+                length: selectedLength.length
+            }, {
+                headers: { Authorization: `Bearer ${await getToken()}` }
+            })
 
-  // Fetch Api Backend to frontend
-  const onSubmitHandler = async (e)=>{
-    e.preventDefault();
-    try {
-      setLoading(true)
-      const prompt = `Write an article about ${input} in ${selectedLength}`
-      const {data} = await axios.post('/api/ai/generate-article', {prompt, 
-        length:selectedLength.length}, {
-          headers: {Authorization: `Bearer ${await getToken()}`}
-      })
-      
-      if(data.success){
-        setContent(data.content)
-      }
-
-      else{
-        toast.error(data.message)
-      }
-    } catch (error) {
-      toast.error(error.message)
+            if (data.success) {
+                setContent(data.content)
+                setTimeout(() => {
+                    document.getElementById('playground-result')?.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            } else {
+                toast.error(data.message)
+            }
+        } catch (error) {
+            toast.error(error.message)
+        }
+        setLoading(false)
     }
-    setLoading(false)
-  }
 
-  return (
-    <div className='h-full overflow-y-scroll p-6 flex items-start flex-wrap
-    gap-4 text-slate-700'>
+    return (
+        <div className='bg-gray-50 pb-24'>
 
-      {/* Left col */}
-      <form onSubmit={onSubmitHandler} className='w-full max-w-lg p-4 bg-white rounded-lg border
-      border-gray-200'>
-        <div className='flex items-center gap-3'>
-          <Sparkles className='w-6 text-[#4A7AFF]'/>
-          <h1 className='text-xl font-semibold'>Article Configuration</h1>
-        </div>
-        <p className='mt-6 text-sm font-medium'>Artical Topic</p>
-
-        <input onChange={(e)=>setInput(e.target.value)} value={input} type="text" className='w-full p-2 px-3 mt-2 outline-none text-sm rounded-md
-        border border-gray-300' placeholder='The future of artifical intelligence is...'required/>
-
-        <p className="mt-4 text-sm font-medium">Article Length</p>
-
-        <div className="mt-3 flex gap-3 flex-wrap sm:max-w-9/11 ">
-          {articleLength.map((item, index)=>(
-            <span onClick={()=>setSelectedLength(item)} 
-            className={`text-xs px-4 py-1 border rounded-full cursor-pointer 
-              ${selectedLength.text === item.text ? 'bg-blue-50 text-blue-700' : 'text-gray-500 border-gray-300'}`} 
-            key={index} >{item.text}</span>
-          ))}
-        </div>
-
-        <br />
-
-        <button disabled={loading} className='w-full flex justify-center items-center gap-2 bg-gradient-to-r from-[#226BFF]
-        to-[#65ADFF] text-white px-4 py-2 mt-6 text-sm rounded-lg cursor-pointer'>
-          {
-            loading ? <span className='w-4 h-4 my-1 rounded-full border-2
-            border-t-transparent animate-spin'></span>
-            : <Edit className='w-5'/>
-          }
-          
-          Generate article
-        </button>
-
-      </form>
-
-      {/* Right col */}
-      <div className='w-full max-w-lg p-4 bg-white rounded-lg flex flex-col border
-      border-gray-200 min-h-96 max-h-[600px]'>
-        <div className='flex items-center gap-3'>
-          <Edit className='w-5 h-5 text-[#4A7AFF]'/>
-          <h1 className='text-xl font-semibold'>Generated Article</h1>
-        </div>
-
-        {!content ? (
-        <div className="flex flex-1 justify-center items-center">
-          <div className="text-sm flex flex-col items-center gap-5
-          text-gray-400">
-          <Edit className='w-9 h-9'/>
-          <p>Enter a topic and click "Generate article" to get started</p>
-          </div>
-        </div>
-        ) : (
-          <div className='mt-3 h-full overflow-y-scroll text-sm text-slate-600'>
-            <div className='reset-tw'>
-              <Markdown>{content}</Markdown>
+            {/* Hero Section */}
+            <div className="text-center py-20 px-6">
+                <h1 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight text-gray-900 border-none">
+                    AI Article Writer Tool
+                </h1>
+                <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
+                    Generate high-quality, SEO-ready articles in seconds.
+                    Just enter your topic and our AI will craft a detailed narrative with structured sections.
+                </p>
             </div>
-          </div>
-        )}
-        
-      </div>
-    </div>
-  )
-}
 
-export default WriteArticle
+            {/* Form Section */}
+            <div className="max-w-4xl mx-auto bg-white p-6 md:p-12 rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100">
+                <form onSubmit={onSubmitHandler} className="flex flex-col gap-10">
+                    <div className="flex flex-col gap-4">
+                        <label className="text-lg font-bold text-gray-800">
+                            What is your article topic?
+                        </label>
+                        <textarea
+                            onChange={(e) => setInput(e.target.value)}
+                            value={input}
+                            className="w-full mt-1 p-6 bg-gray-50 border border-gray-200 rounded-2xl min-h-[160px] text-gray-700 focus:ring-4 focus:ring-indigo-50 focus:border-indigo-400 focus:bg-white outline-none transition-all placeholder:text-gray-400"
+                            placeholder="Enter the main subject or title of your article..."
+                            required
+                        />
+                    </div>
+
+                    <div className="flex flex-col gap-4">
+                        <label className="text-lg font-bold text-gray-800">
+                            Select Article Length
+                        </label>
+                        <div className="flex gap-4 flex-wrap">
+                            {articleLength.map((item, index) => (
+                                <button
+                                    key={index}
+                                    type="button"
+                                    onClick={() => setSelectedLength(item)}
+                                    className={`px-8 py-3.5 rounded-xl font-semibold transition-all shadow-sm border
+                                    ${selectedLength.text === item.text
+                                            ? 'bg-indigo-600 text-white border-indigo-600 shadow-indigo-100'
+                                            : 'bg-white text-gray-600 border-gray-200 hover:border-indigo-200 hover:bg-indigo-50/30'}`}
+                                >
+                                    {item.text}
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="text-center pt-4">
+                        <button
+                            disabled={loading}
+                            className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-12 py-5 rounded-2xl font-bold text-lg shadow-lg hover:shadow-2xl hover:translate-y-[-2px] transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                        >
+                            {loading ? (
+                                <span className='w-6 h-6 rounded-full border-3 border-white border-t-transparent animate-spin'></span>
+                            ) : (
+                                <>Create Content <ArrowRight className="w-5 h-5" /></>
+                            )}
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            {/* Result Area */}
+            {content && (
+                <div id="playground-result" className="max-w-4xl mx-auto mt-20 px-4 animate-in fade-in slide-in-from-bottom-10 duration-700">
+                    <div className='flex items-center justify-between mb-8'>
+                         <h2 className='text-2xl font-bold text-gray-900'>Your Article Result</h2>
+                         <button 
+                            onClick={() => {
+                                navigator.clipboard.writeText(content);
+                                toast.success("Copied!");
+                            }}
+                            className='flex items-center gap-2 px-5 py-2.5 bg-indigo-50 text-indigo-600 rounded-xl font-bold hover:bg-indigo-100 transition-colors shadow-sm'
+                         >
+                            <Copy className='w-4 h-4' /> Copy Content
+                         </button>
+                    </div>
+                    <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 ring-1 ring-black/5">
+                        <div className='bg-gray-50/50 px-10 py-5 border-b border-gray-100 flex items-center justify-between'>
+                             <div className='flex items-center gap-2'>
+                                <Sparkles className='w-4 h-4 text-indigo-500' />
+                                <span className='text-[11px] font-black uppercase tracking-[0.2em] text-gray-400'>Intelligence output</span>
+                             </div>
+                             <div className='flex items-center gap-3'>
+                                <Download className='w-4 h-4 text-gray-400 hover:text-indigo-600 cursor-pointer' />
+                             </div>
+                        </div>
+                        <div className="p-10 md:p-14 prose max-w-none text-gray-700 leading-relaxed text-lg">
+                            <Markdown>{content}</Markdown>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Related Tools */}
+            <div className="max-w-[1240px] mx-auto mt-40 px-6">
+                <div className='flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4'>
+                     <div>
+                        <h2 className="text-3xl font-bold text-gray-900 mb-3 tracking-tight border-none">Explore Related Tools</h2>
+                        <p className='text-gray-500 text-[17px]'>Power up your efficiency with our suite of content generation assistants.</p>
+                     </div>
+                     <button onClick={()=>navigate('/ai')} className='text-indigo-600 font-bold hover:text-indigo-800 transition-colors bg-indigo-50 px-6 py-2.5 rounded-full text-sm'>
+                        Back to Hub →
+                     </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div onClick={()=>navigate('/ai/blog-titles')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                        <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
+                             <FileText className='w-8 h-8' />
+                        </div>
+                        <h3 className="text-2xl font-bold mb-4 text-gray-800">Title Generator</h3>
+                        <p className="text-gray-400 leading-relaxed">
+                            Generate multiple engaging blog titles and headlines instantly.
+                        </p>
+                    </div>
+
+                    <div onClick={()=>navigate('/ai/generate-images')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                        <div className='w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
+                             <Image className='w-8 h-8' />
+                        </div>
+                        <h3 className="text-2xl font-bold mb-4 text-gray-800">Visual Prompts</h3>
+                        <p className="text-gray-400 leading-relaxed">
+                            Get highly detailed visual prompts for Midjourney and DALL-E.
+                        </p>
+                    </div>
+
+                    <div onClick={()=>navigate('/ai/remove-object')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                        <div className='w-16 h-16 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
+                             <Film className='w-8 h-8' />
+                        </div>
+                        <h3 className="text-2xl font-bold mb-4 text-gray-800">Object Eraser</h3>
+                        <p className="text-gray-400 leading-relaxed">
+                            Clean up your photos by removing unwanted objects with AI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default WriteArticle;
