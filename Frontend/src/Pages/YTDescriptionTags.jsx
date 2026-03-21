@@ -17,7 +17,7 @@ const YTDescriptionTags = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/generate-description-tags', {
+            const { data } = await axios.post('/generate-description-tags', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }

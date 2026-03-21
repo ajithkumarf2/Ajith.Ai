@@ -20,7 +20,7 @@ const BabModel = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/writing-assistant', {
+            const { data } = await axios.post('/writing-assistant', {
                 prompt: input,
                 tool: "B-A-B (Before-After-Bridge) Model"
             }, {
@@ -131,7 +131,7 @@ const BabModel = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/ai/solution-savings-proof')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/solution-savings-proof')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const BabModel = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/pas-model')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/pas-model')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <AlertTriangle className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const BabModel = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/ad-copy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ad-copy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>

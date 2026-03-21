@@ -20,7 +20,7 @@ const LoglineCreator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/writing-assistant', {
+            const { data } = await axios.post('/writing-assistant', {
                 prompt: input,
                 tool: "Movie Catchy One-Sentence Logline Creator"
             }, {
@@ -131,7 +131,7 @@ const LoglineCreator = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/ai/movie-synopsis-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/movie-synopsis-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const LoglineCreator = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/movie-theme-creator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/movie-theme-creator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const LoglineCreator = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/character-summary-builder')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/character-summary-builder')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileText className='w-8 h-8' />
                         </div>

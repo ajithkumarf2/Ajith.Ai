@@ -20,7 +20,7 @@ const AnimationStory = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/writing-assistant', {
+            const { data } = await axios.post('/writing-assistant', {
                 prompt: input,
                 tool: "Animation Video Story - Scriptwriter Pro"
             }, {
@@ -131,7 +131,7 @@ const AnimationStory = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/ai/animation-breakdown')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/animation-breakdown')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Camera className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const AnimationStory = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/character-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/character-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ArrowRight className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const AnimationStory = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/animation-ideas')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/animation-ideas')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Lightbulb className='w-8 h-8' />
                         </div>

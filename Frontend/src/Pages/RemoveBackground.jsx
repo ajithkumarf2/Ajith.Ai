@@ -22,7 +22,7 @@ const RemoveBackground = () => {
             const formData = new FormData();
             formData.append('image', input);
 
-            const { data } = await axios.post('/api/ai/remove-image-background', formData,
+            const { data } = await axios.post('/remove-image-background', formData,
                 { headers: { Authorization: `Bearer ${await getToken()}` } })
 
             if (data.success) {
@@ -133,7 +133,7 @@ const RemoveBackground = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/ai/remove-object')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/remove-object')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Paintbrush className='w-8 h-8' />
                         </div>
@@ -143,7 +143,7 @@ const RemoveBackground = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/generate-images')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/generate-images')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -153,7 +153,7 @@ const RemoveBackground = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/animation-breakdown')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/animation-breakdown')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Film className='w-8 h-8' />
                         </div>

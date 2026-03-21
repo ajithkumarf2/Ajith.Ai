@@ -17,7 +17,7 @@ const ExplainerVideoScript = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/generate-explainer-script', {
+            const { data } = await axios.post('/generate-explainer-script', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }

@@ -20,7 +20,7 @@ const PRDGenerator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/product', {
+            const { data } = await axios.post('/product', {
                 prompt: input,
                 type: 'prd'
             }, {
@@ -128,7 +128,7 @@ const PRDGenerator = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/ai/implementation-plan')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/implementation-plan')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileCode className='w-8 h-8' />
                         </div>
@@ -138,7 +138,7 @@ const PRDGenerator = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/product-roadmap')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/product-roadmap')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Map className='w-8 h-8' />
                         </div>
@@ -148,7 +148,7 @@ const PRDGenerator = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/product-positioning')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/product-positioning')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>

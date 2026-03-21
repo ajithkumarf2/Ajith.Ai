@@ -17,7 +17,7 @@ const YTShortsReelsCreator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/generate-shorts-creator', {
+            const { data } = await axios.post('/generate-shorts-creator', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }

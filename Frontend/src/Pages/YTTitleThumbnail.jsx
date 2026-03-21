@@ -17,7 +17,7 @@ const YTTitleThumbnail = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/generate-title-thumb', {
+            const { data } = await axios.post('/generate-title-thumb', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }

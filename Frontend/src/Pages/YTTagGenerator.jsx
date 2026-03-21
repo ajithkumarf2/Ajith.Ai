@@ -17,7 +17,7 @@ const YTTagGenerator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/generate-yt-tags', {
+            const { data } = await axios.post('/generate-yt-tags', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }

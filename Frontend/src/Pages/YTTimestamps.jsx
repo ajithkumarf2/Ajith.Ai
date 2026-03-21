@@ -17,7 +17,7 @@ const YTTimestamps = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/generate-timestamps', {
+            const { data } = await axios.post('/generate-timestamps', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }

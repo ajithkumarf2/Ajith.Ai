@@ -20,7 +20,7 @@ const BlogOutline = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/blog-outline', {
+            const { data } = await axios.post('/blog-outline', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -127,7 +127,7 @@ const BlogOutline = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/ai/blog-content')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/blog-content')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileText className='w-8 h-8' />
                         </div>
@@ -137,7 +137,7 @@ const BlogOutline = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/image-brief-blog')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/image-brief-blog')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ImageIcon className='w-8 h-8' />
                         </div>
@@ -147,7 +147,7 @@ const BlogOutline = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/seo-blog-post')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/seo-blog-post')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Search className='w-8 h-8' />
                         </div>

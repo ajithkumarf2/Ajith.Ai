@@ -10,7 +10,7 @@ const Layout = () => {
   const {user} = useUser()
   const location = useLocation()
 
-  const isHub = location.pathname === '/ai' || location.pathname === '/ai/'
+  const isHub = location.pathname === '/ai' || location.pathname === '/'
 
   return user ? (
     <div className='flex flex-col min-h-screen bg-gray-50'>

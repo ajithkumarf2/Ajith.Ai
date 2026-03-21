@@ -27,7 +27,7 @@ const RemoveObject = () => {
             formData.append('image', input);
             formData.append('object', object);
 
-            const { data } = await axios.post('/api/ai/remove-image-object', formData,
+            const { data } = await axios.post('/remove-image-object', formData,
                 { headers: { Authorization: `Bearer ${await getToken()}` } })
 
             if (data.success) {
@@ -153,7 +153,7 @@ const RemoveObject = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/ai/remove-background')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/remove-background')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Eraser className='w-8 h-8' />
                         </div>
@@ -163,7 +163,7 @@ const RemoveObject = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/generate-images')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/generate-images')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -173,7 +173,7 @@ const RemoveObject = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/animation-breakdown')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/animation-breakdown')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Film className='w-8 h-8' />
                         </div>

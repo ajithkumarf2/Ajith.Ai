@@ -17,7 +17,7 @@ const YTContentPlanner = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/generate-yt-planner', {
+            const { data } = await axios.post('/generate-yt-planner', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }

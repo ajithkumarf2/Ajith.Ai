@@ -37,7 +37,7 @@ const ImagePromptGenerator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/writing-assistant', {
+            const { data } = await axios.post('/writing-assistant', {
                 prompt: input,
                 tool: `image_prompt_${tool}`
             }, {
@@ -171,7 +171,7 @@ const ImagePromptGenerator = () => {
                     {Object.entries(toolConfig).map(([key, item]) => (
                         <div 
                             key={key} 
-                            onClick={()=>navigate(`/ai/image-prompts?tool=${key}`)} 
+                            onClick={()=>navigate(`/image-prompts?tool=${key}`)} 
                             className={`p-10 bg-white rounded-[2.5rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-4 transition-all cursor-pointer group relative overflow-hidden ${tool === key ? 'ring-4 ring-gray-900' : ''}`}
                         >
                             <div className={`absolute top-0 right-0 w-32 h-32 bg-${item.color}-50 rounded-full -mr-16 -mt-16 opacity-0 group-hover:opacity-100 transition-opacity`}></div>

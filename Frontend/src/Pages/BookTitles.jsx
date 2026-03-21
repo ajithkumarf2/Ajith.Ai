@@ -24,7 +24,7 @@ const BookTitles = () => {
         try {
             setLoading(true)
             const prompt = `Generate 10 compelling book titles for a ${selectedGenre} novel based on the topic: "${input}". Provide each title on a new line.`
-            const { data } = await axios.post('/api/ai/generate-blog-title', { prompt },
+            const { data } = await axios.post('/generate-blog-title', { prompt },
                 { headers: { Authorization: `Bearer ${await getToken()}` } })
 
             if (data.success) {
@@ -147,7 +147,7 @@ const BookTitles = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/ai/write-article')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/write-article')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <PenTool className='w-8 h-8' />
                         </div>
@@ -157,7 +157,7 @@ const BookTitles = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/blog-titles')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/blog-titles')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <BookOpen className='w-8 h-8' />
                         </div>
@@ -167,7 +167,7 @@ const BookTitles = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ai/generate-images')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/generate-images')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Image className='w-8 h-8' />
                         </div>

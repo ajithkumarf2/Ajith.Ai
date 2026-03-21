@@ -35,7 +35,7 @@ const CodeHelper = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/code', {
+            const { data } = await axios.post('/code', {
                 prompt: input,
                 action: action
             }, {
@@ -152,7 +152,7 @@ const CodeHelper = () => {
                     {Object.entries(actionConfig).map(([key, config]) => (
                         <div 
                             key={key} 
-                            onClick={()=>navigate(`/ai/code?action=${key}`)} 
+                            onClick={()=>navigate(`/code?action=${key}`)} 
                             className={`p-6 bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all cursor-pointer group text-center ${action === key ? 'ring-2 ring-indigo-500' : ''}`}
                         >
                             <div className={`w-12 h-12 rounded-xl mx-auto flex items-center justify-center mb-4 transition-all bg-gray-50 text-gray-400 group-hover:bg-${config.color}-50 group-hover:text-${config.color}-600`}>

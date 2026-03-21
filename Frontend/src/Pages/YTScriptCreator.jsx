@@ -17,7 +17,7 @@ const YTScriptCreator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/generate-yt-quick-script', {
+            const { data } = await axios.post('/generate-yt-quick-script', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }

@@ -17,7 +17,7 @@ const YTAllInOne = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/generate-yt-all-in-one', {
+            const { data } = await axios.post('/generate-yt-all-in-one', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }

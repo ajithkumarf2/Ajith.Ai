@@ -17,8 +17,10 @@ const AI = new OpenAI({
 
 // Generate Article
 export const generateArticle = async (req, res) => {
+    console.log("Inside generateArticle controller")
     try {
         const { userId } = req.auth();
+        console.log("UserID from auth:", userId)
         const { prompt, length } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1409,6 +1411,101 @@ export const generateAdsResponse = async (req, res) => {
     } catch (error) { res.json({ success: false, message: error.message }) }
 }
 
+// Business Tools
+export const generateBusinessResponse = async (req, res) => {
+    try {
+        const { userId } = req.auth();
+        const { prompt, type } = req.body;
+        const plan = req.plan;
+        const free_usage = req.free_usage;
+        if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
+
+        let systemPrompt = "";
+        switch (type) {
+            case 'competitive_landscape':
+                systemPrompt = `Analyze the competitive landscape for: "${prompt}". Identify top competitors, their strengths/weaknesses (simulated), and unique market opportunities or gaps.`;
+                break;
+            case 'brand_strategy':
+                systemPrompt = `Develop a comprehensive brand strategy for: "${prompt}". Include brand mission, voice/tone, value proposition, and key messaging pillars.`;
+                break;
+            case 'business_model':
+                systemPrompt = `Generate a Business Model Canvas (detailed list) for: "${prompt}". Cover customer segments, revenue streams, cost structure, and unique value proposition.`;
+                break;
+            case 'business_idea':
+                systemPrompt = `Generate 5 creative business ideas based on: "${prompt}". For each, provide a brief execution plan and potential monetization strategy.`;
+                break;
+            case 'persona_generator':
+                systemPrompt = `Architect a detailed user persona for: "${prompt}". Include demographics, psychographics, pain points, motivations, and a "day in the life" summary.`;
+                break;
+            case 'trend_analysis':
+                systemPrompt = `Perform a trend analysis for the niche: "${prompt}". Identify current shifts, emerging technologies, and future predictions for the next 12-24 months.`;
+                break;
+            case 'slogan_generator':
+                systemPrompt = `Generate 15 catchy, memorable slogans and taglines for: "${prompt}". Focus on various brand personalities (e.g. professional, funny, minimalism).`;
+                break;
+            default:
+                systemPrompt = `Perform a business analysis for: ${prompt}`;
+        }
+
+        const response = await AI.chat.completions.create({
+            model: 'gemini-1.5-flash',
+            messages: [{ role: "user", content: systemPrompt },],
+            temperature: 0.7,
+            max_tokens: 2000,
+        });
+
+        const content = response.choices[0].message.content
+        await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${prompt}, ${content}, ${'business_' + type})`;
+        if (plan !== 'premium') await clerkClient.users.updateUserMetadata(userId, { privateMetadata: { free_usage: free_usage + 1 } });
+        res.json({ success: true, content })
+    } catch (error) { res.json({ success: false, message: error.message }) }
+}
+
+// Product Tools
+export const generateProductResponse = async (req, res) => {
+    try {
+        const { userId } = req.auth();
+        const { prompt, type } = req.body;
+        const plan = req.plan;
+        const free_usage = req.free_usage;
+        if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
+
+        let systemPrompt = "";
+        switch (type) {
+            case 'prd':
+            case 'prd_generator':
+                systemPrompt = `Write a detailed Product Requirements Document (PRD) for: "${prompt}". Include problem statement, user stories, functional requirements, and success metrics.`;
+                break;
+            case 'product_positioning':
+                systemPrompt = `Craft a product positioning statement and framework for: "${prompt}". Explain why it is different and better than alternatives for your specific target.`;
+                break;
+            case 'demo_script':
+                systemPrompt = `Write a compelling 5-minute product demo script for: "${prompt}". Focus on showing a powerful "aha" moment and solving a core user problem.`;
+                break;
+            case 'product_roadmap':
+                systemPrompt = `Create a high-level product roadmap for: "${prompt}". Divide it into Now, Next, and Later phases with key feature focus for each.`;
+                break;
+            case 'implementation_plan':
+                systemPrompt = `Outline a step-by-step project implementation plan for building: "${prompt}". Include development phases, resource needs, and potential risks with mitigations.`;
+                break;
+            default:
+                systemPrompt = `Perform a product strategy analysis for: ${prompt}`;
+        }
+
+        const response = await AI.chat.completions.create({
+            model: 'gemini-1.5-flash',
+            messages: [{ role: "user", content: systemPrompt },],
+            temperature: 0.7,
+            max_tokens: 2000,
+        });
+
+        const content = response.choices[0].message.content
+        await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${prompt}, ${content}, ${'product_' + type})`;
+        if (plan !== 'premium') await clerkClient.users.updateUserMetadata(userId, { privateMetadata: { free_usage: free_usage + 1 } });
+        res.json({ success: true, content })
+    } catch (error) { res.json({ success: false, message: error.message }) }
+}
+
 // Code Tools
 export const generateCodeResponse = async (req, res) => {
     try {
@@ -1427,6 +1524,390 @@ export const generateCodeResponse = async (req, res) => {
 
         const content = response.choices[0].message.content
         await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${prompt}, ${content}, ${'code_' + action})`;
+        if (plan !== 'premium') await clerkClient.users.updateUserMetadata(userId, { privateMetadata: { free_usage: free_usage + 1 } });
+        res.json({ success: true, content })
+    } catch (error) { res.json({ success: false, message: error.message }) }
+}
+
+// HR Tools
+export const generateHRResponse = async (req, res) => {
+    try {
+        const { userId } = req.auth();
+        const { prompt, type } = req.body;
+        const plan = req.plan;
+        const free_usage = req.free_usage;
+        if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
+
+        let systemPrompt = "";
+        switch (type) {
+            case 'performance_appraisal':
+                systemPrompt = `Draft a professional performance appraisal letter for an employee based on: "${prompt}". Acknowledge achievements, areas for growth, and annual performance.`;
+                break;
+            case 'relieving_letter':
+                systemPrompt = `Draft a formal relieving letter for an employee who resigned: "${prompt}". Confirm the resignation acceptance and last working day.`;
+                break;
+            case 'ice_breaker':
+                systemPrompt = `Generate 5 engaging ice-breaker questions for a workplace setting about: "${prompt}". Focus on team building and smoother introductions.`;
+                break;
+            case 'recognition_letter':
+                systemPrompt = `Write a professional recognition letter celebrating an employee's achievement in: "${prompt}". Express corporate gratitude and celebration.`;
+                break;
+            case 'growth_plan':
+                systemPrompt = `Develop a tailored employee growth and skill development plan for: "${prompt}". Focus on career pathing and retention.`;
+                break;
+            case 'performance_review':
+                systemPrompt = `Generate insightful, constructive, and fair performance review feedback for: "${prompt}". Focus on balanced professional development.`;
+                break;
+            case 'candidate_reach_out':
+                systemPrompt = `Draft a professional and enticing email to reach out to a potential candidate for: "${prompt}". Focus on employer branding and specific interest.`;
+                break;
+            case 'fun_friday':
+                systemPrompt = `Generate 5 creative and fun ideas for a company "Fun Friday" or team event about: "${prompt}". Focus on engagement and morale.`;
+                break;
+            case 'interview_feedback':
+                systemPrompt = `Analyze an interview and provide structured feedback and assessment for: "${prompt}". Help make the hiring decision easier with specific notes.`;
+                break;
+            case 'interview_assessment':
+                systemPrompt = `Build a targeted questionnaire for a job interview assessment for: "${prompt}". Include behavioral and technical evaluation points.`;
+                break;
+            case 'exit_interview':
+                systemPrompt = `Generate 10 insightful exit interview questions for: "${prompt}". Focus on understanding employee reasons and improving retention.`;
+                break;
+            case 'referral_email':
+                systemPrompt = `Craft an effective and professional employee referral email asking for talent for: "${prompt}". Emphasize team culture and reward.`;
+                break;
+            case 'employee_survey':
+                systemPrompt = `Generate a comprehensive survey questionnaire for employees regarding: "${prompt}". Focus on gathering actionable company feedback.`;
+                break;
+            case 'job_rejection':
+                systemPrompt = `Draft a kind, firm, and professional job rejection email for a candidate who applied for: "${prompt}". Maintain positive brand reputation.`;
+                break;
+            case 'onboarding_email':
+                systemPrompt = `Write a welcoming onboarding process email for a new hire starting: "${prompt}". Include initial steps and cultural warm-up.`;
+                break;
+            case 'confirmation_email':
+                systemPrompt = `Draft an official employee confirmation email confirming the hiring and start date for: "${prompt}". Include essential policy pointers.`;
+                break;
+            case 'interview_scheduling':
+                systemPrompt = `Write a professional email to schedule an interview with a candidate for: "${prompt}". Provide multiple slots and clear instructions.`;
+                break;
+            case 'job_description':
+                systemPrompt = `Craft a comprehensive and attractive job description for LinkedIn/Job boards for the role: "${prompt}". Include requirements, perks, and about us.`;
+                break;
+            default:
+                systemPrompt = `Perform an HR-related writing task for: ${prompt}`;
+        }
+
+        const response = await AI.chat.completions.create({
+            model: 'gemini-1.5-flash',
+            messages: [{ role: "user", content: systemPrompt },],
+            temperature: 0.7,
+            max_tokens: 2000,
+        });
+
+        const content = response.choices[0].message.content
+        await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${prompt}, ${content}, ${'hr_' + type})`;
+        if (plan !== 'premium') await clerkClient.users.updateUserMetadata(userId, { privateMetadata: { free_usage: free_usage + 1 } });
+        res.json({ success: true, content })
+    } catch (error) { res.json({ success: false, message: error.message }) }
+}
+
+// Support & FAQ Tools
+export const generateSupportResponse = async (req, res) => {
+    try {
+        const { userId } = req.auth();
+        const { prompt, type } = req.body;
+        const plan = req.plan;
+        const free_usage = req.free_usage;
+        if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
+
+        let systemPrompt = "";
+        switch (type) {
+            case 'caller_prompt':
+                systemPrompt = `Architect a customized system prompt for an AI voice caller assistant dealing with: "${prompt}". Define personality, protocol, and goal.`;
+                break;
+            case 'user_manual':
+                systemPrompt = `Create a user-friendly manual clearly explaining how to use: "${prompt}". Focus on step-by-step clarity and troubleshooting.`;
+                break;
+            case 'support_docs':
+                systemPrompt = `Draft detailed and helpful support documentation for: "${prompt}". Cover core features, edge cases, and typical user hurdles.`;
+                break;
+            case 'quality_audit':
+                systemPrompt = `Generate a quality audit form or checklist to evaluate team performance regarding: "${prompt}". Focus on meeting high standards.`;
+                break;
+            case 'faq':
+                systemPrompt = `Generate 10 tailored, search-friendly FAQ questions and answers for: "${prompt}". Focus on the most likely customer concerns.`;
+                break;
+            case 'review_response':
+                systemPrompt = `Draft a professional and empathetic response to a customer review for: "${prompt}". Address both positive and negative sentiment appropriately.`;
+                break;
+            case 'customer_objections':
+                systemPrompt = `Create personalized and empathetic responses to common customer objections regarding: "${prompt}". Turn no into yes.`;
+                break;
+            case 'canned_responses':
+                systemPrompt = `Generate 5 professional canned responses/snippets for support agents dealing with: "${prompt}". Focus on speed and clarity.`;
+                break;
+            case 'support_call_script':
+                systemPrompt = `Write an effective script for a customer support agent assisting with: "${prompt}". Focus on empathetic resolution and follow-up.`;
+                break;
+            case 'call_scripts':
+                systemPrompt = `Craft a professional outbound or inbound call script for: "${prompt}". Define the opening, discovery, and closing.`;
+                break;
+            case 'transactional_emails':
+                systemPrompt = `Draft tailored transactional emails (receipt, order confirmation, password reset) for: "${prompt}". Focus on clarity and brand trust.`;
+                break;
+            default:
+                systemPrompt = `Perform a customer support writing task for: ${prompt}`;
+        }
+
+        const response = await AI.chat.completions.create({
+            model: 'gemini-1.5-flash',
+            messages: [{ role: "user", content: systemPrompt },],
+            temperature: 0.7,
+            max_tokens: 2000,
+        });
+
+        const content = response.choices[0].message.content
+        await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${prompt}, ${content}, ${'support_' + type})`;
+        if (plan !== 'premium') await clerkClient.users.updateUserMetadata(userId, { privateMetadata: { free_usage: free_usage + 1 } });
+        res.json({ success: true, content })
+    } catch (error) { res.json({ success: false, message: error.message }) }
+}
+
+// Quiz & Education Tools
+export const generateQuizResponse = async (req, res) => {
+    try {
+        const { userId } = req.auth();
+        const { prompt, type } = req.body;
+        const plan = req.plan;
+        const free_usage = req.free_usage;
+        if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
+
+        let systemPrompt = "";
+        switch (type) {
+            case 'emoji_puzzle':
+                systemPrompt = `Generate fun and challenging emoji-based puzzles based on: "${prompt}". Focus on movie titles, landmarks, or common items. Provide answers separately.`;
+                break;
+            case 'two_option':
+                systemPrompt = `Generate a high-quality 10-question quiz with 2 options per question about: "${prompt}". Provide correct answers.`;
+                break;
+            case 'would_you_rather':
+                systemPrompt = `Generate 10 tailored "Would You Rather" questions related to: "${prompt}". Focus on interesting, funny, or deep moral dilemmas.`;
+                break;
+            case 'mcq':
+                systemPrompt = `Generate a 10-question multiple choice quiz (MCQ) for: "${prompt}". Include 4 options per question and indicate the correct answer.`;
+                break;
+            case 'full_quiz':
+                systemPrompt = `Generate a comprehensive quiz about: "${prompt}" with mixed question types (true/false, MCQ, short answer). Include an answer key.`;
+                break;
+            case 'module_content':
+                systemPrompt = `Architect structured course content for a module about: "${prompt}". Include lessons, key concepts, and summaries.`;
+                break;
+            case 'course_overview':
+                systemPrompt = `Generate a professional course overview for: "${prompt}". Include course title, description, objectives, and high-level curriculum outline.`;
+                break;
+            case 'curriculum_design':
+                systemPrompt = `Design a tailored educational curriculum based on: "${prompt}". Include learning levels, weekly goals, and assessment strategies.`;
+                break;
+            case 'lesson_plan':
+                systemPrompt = `Create a detailed and structured lesson plan for: "${prompt}". Include objectives, materials, timed activities, and assessment.`;
+                break;
+            case 'lesson_content':
+                systemPrompt = `Generate in-depth, engaging content for an educational lesson about: "${prompt}". Use an informative yet friendly tone.`;
+                break;
+            case 'worksheet':
+                systemPrompt = `Create a high-quality educational worksheet with exercises and questions for: "${prompt}". Suitable for assessment or practice.`;
+                break;
+            case 'reading_passage':
+                systemPrompt = `Generate an engaging reading passage intended for literacy and comprehension on: "${prompt}". Suitable for students.`;
+                break;
+            default:
+                systemPrompt = `Perform an educational writing task for: ${prompt}`;
+        }
+
+        const response = await AI.chat.completions.create({
+            model: 'gemini-1.5-flash',
+            messages: [{ role: "user", content: systemPrompt },],
+            temperature: 0.7,
+            max_tokens: 2000,
+        });
+
+        const content = response.choices[0].message.content
+        await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${prompt}, ${content}, ${'quiz_' + type})`;
+        if (plan !== 'premium') await clerkClient.users.updateUserMetadata(userId, { privateMetadata: { free_usage: free_usage + 1 } });
+        res.json({ success: true, content })
+    } catch (error) { res.json({ success: false, message: error.message }) }
+}
+
+// Filmmaking & Media Tools
+export const generateFilmmakingResponse = async (req, res) => {
+    try {
+        const { userId } = req.auth();
+        const { prompt, type } = req.body;
+        const plan = req.plan;
+        const free_usage = req.free_usage;
+        if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
+
+        let systemPrompt = "";
+        switch (type) {
+            case 'animation_breakdown':
+                systemPrompt = `Break down an animation script for: "${prompt}" into detailed scenes, shots, camera-ready prompts, and stage directions for animators.`;
+                break;
+            case 'character_gen':
+                systemPrompt = `Generate detailed character and background image prompts for: "${prompt}". Focus on consistency, style (Pixar/Disney/etc.), and visual cues.`;
+                break;
+            case 'animation_story':
+                systemPrompt = `Transform a basic idea into a fully structured, professional animation script for: "${prompt}". Include dialogue and visual cues.`;
+                break;
+            case 'animation_ideas':
+                systemPrompt = `Generate 5 creative and fun animation story ideas based on the theme: "${prompt}". Focus on child/teen engagement.`;
+                break;
+            case 'music_video_prompts':
+                systemPrompt = `Generate engaging video scene prompts based on these lyrics: "${prompt}". Focus on creating a narrative visual experience.`;
+                break;
+            case 'historical_facts':
+                systemPrompt = `Write a fun and fascinating Instagram Reels script about historical facts related to: "${prompt}". Focus on a hook and snappy pacing.`;
+                break;
+            case 'movie_trailer':
+                systemPrompt = `Draft a high-impact movie trailer script for a film about: "${prompt}". Focus on the "epic voiceover" style and key highlights.`;
+                break;
+            case 'film_image_prompts':
+                systemPrompt = `Translate this script/scene into vivid image prompts for high-fidelity film production: "${prompt}". Include lighting and camera details.`;
+                break;
+            case 'film_script_writer':
+                systemPrompt = `Write a production-ready film script for: "${prompt}". Include expressive scenes and concise, character-driven dialogues.`;
+                break;
+            case 'song_lyrics':
+                systemPrompt = `Generate catchy and meaningful song lyrics with a clear narrative structure based on: "${prompt}".`;
+                break;
+            case 'scene_script':
+                systemPrompt = `Write a clear and detailed screenplay for a specific movie scene about: "${prompt}". Maintain consistent story flow.`;
+                break;
+            case 'scene_list':
+                systemPrompt = `Break a screenplay or idea into 30-40 clear scenes for: "${prompt}". Ensure smooth narrative structure and pacing.`;
+                break;
+            case 'beat_sheet':
+                systemPrompt = `Organize a movie plot into a clear beat sheet for: "${prompt}". Follow a traditional 3-act structure.`;
+                break;
+            case 'character_development':
+                systemPrompt = `Create a deep and engaging character profile for: "${prompt}". Include name, personality, motivation, and flaws.`;
+                break;
+            case 'act_breakdown':
+                systemPrompt = `Break down the movie idea for: "${prompt}" into 3 structured acts using the Story Circle or similar framework.`;
+                break;
+            case 'synopsis':
+                systemPrompt = `Write an engaging and snappy movie synopsis for: "${prompt}" that captures the essence and excitement of the film.`;
+                break;
+            case 'logline':
+                systemPrompt = `Craft a catchy 1-2 sentence logline for a film about: "${prompt}" that grabs a producer's attention.`;
+                break;
+            default:
+                systemPrompt = `Perform a filmmaking-related writing task for: ${prompt}`;
+        }
+
+        const response = await AI.chat.completions.create({
+            model: 'gemini-1.5-flash',
+            messages: [{ role: "user", content: systemPrompt },],
+            temperature: 0.8,
+            max_tokens: 2000,
+        });
+
+        const content = response.choices[0].message.content
+        await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${prompt}, ${content}, ${'film_' + type})`;
+        if (plan !== 'premium') await clerkClient.users.updateUserMetadata(userId, { privateMetadata: { free_usage: free_usage + 1 } });
+        res.json({ success: true, content })
+    } catch (error) { res.json({ success: false, message: error.message }) }
+}
+
+// Sales Tools
+export const generateSalesResponse = async (req, res) => {
+    try {
+        const { userId } = req.auth();
+        const { prompt, type } = req.body;
+        const plan = req.plan;
+        const free_usage = req.free_usage;
+        if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
+
+        let systemPrompt = "";
+        switch (type) {
+            case 'prospect_research':
+                systemPrompt = `Provide a step-by-step approach to research and engage potential customers for: "${prompt}". Focus on identifying pain points and fit.`;
+                break;
+            case 'elevator_pitch':
+                systemPrompt = `Draft a high-impact, 30-second elevator pitch articulating the core value of: "${prompt}". Focus on clarity and hook.`;
+                break;
+            case 'sales_process':
+                systemPrompt = `Develop a strategic sales process and funnel for: "${prompt}". Define stages from lead gen to closing and retention.`;
+                break;
+            default:
+                systemPrompt = `Perform a sales-related writing task for: ${prompt}`;
+        }
+
+        const response = await AI.chat.completions.create({
+            model: 'gemini-1.5-flash',
+            messages: [{ role: "user", content: systemPrompt },],
+            temperature: 0.7,
+            max_tokens: 2000,
+        });
+
+        const content = response.choices[0].message.content
+        await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${prompt}, ${content}, ${'sales_' + type})`;
+        if (plan !== 'premium') await clerkClient.users.updateUserMetadata(userId, { privateMetadata: { free_usage: free_usage + 1 } });
+        res.json({ success: true, content })
+    } catch (error) { res.json({ success: false, message: error.message }) }
+}
+
+// Academic & Research Tools
+export const generateAcademicResponse = async (req, res) => {
+    try {
+        const { userId } = req.auth();
+        const { prompt, type } = req.body;
+        const plan = req.plan;
+        const free_usage = req.free_usage;
+        if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
+
+        let systemPrompt = "";
+        switch (type) {
+            case 'scientific_report':
+                systemPrompt = `Draft a structured scientific report about: "${prompt}". Include abstract, introduction, methodology (simulated), results, and conclusion.`;
+                break;
+            case 'project_proposal':
+                systemPrompt = `Write a professional and persuasive project or research proposal for: "${prompt}". Focus on importance, roadmap, and outcomes.`;
+                break;
+            case 'report_assistant':
+                systemPrompt = `Draft a professional and detailed report regarding: "${prompt}". Ensure formal structure and clear data presentation.`;
+                break;
+            case 'homework_help':
+                systemPrompt = `Provide a clear, simple explanation and assistance for homework regarding: "${prompt}". Focus on understanding and learning.`;
+                break;
+            case 'math_solver':
+                systemPrompt = `Provide a step-by-step solution and clear explanation for this math problem or concept: "${prompt}". Focus on the logic.`;
+                break;
+            case 'study_assistant':
+                systemPrompt = `Generate organized study notes, summaries, and key points for a student studying: "${prompt}". Focus on academic retention.`;
+                break;
+            case 'research_assistant':
+                systemPrompt = `Perform in-depth research assistance for: "${prompt}". Synthesize key information into a professional draft.`;
+                break;
+            case 'grammar_style':
+                systemPrompt = `Correct the grammar and improve the professional writing style of the following text: "${prompt}". Focus on academic tone.`;
+                break;
+            case 'content_summarizer':
+                systemPrompt = `Summarize and simplify the following complex content into clear, academic highlights: "${prompt}".`;
+                break;
+            default:
+                systemPrompt = `Perform an academic writing task for: ${prompt}`;
+        }
+
+        const response = await AI.chat.completions.create({
+            model: 'gemini-1.5-flash',
+            messages: [{ role: "user", content: systemPrompt },],
+            temperature: 0.7,
+            max_tokens: 2000,
+        });
+
+        const content = response.choices[0].message.content
+        await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${prompt}, ${content}, ${'academic_' + type})`;
         if (plan !== 'premium') await clerkClient.users.updateUserMetadata(userId, { privateMetadata: { free_usage: free_usage + 1 } });
         res.json({ success: true, content })
     } catch (error) { res.json({ success: false, message: error.message }) }
@@ -1454,6 +1935,7 @@ export const generateWritingAssistantResponse = async (req, res) => {
         res.json({ success: true, content })
     } catch (error) { res.json({ success: false, message: error.message }) }
 }
+
 
 
 

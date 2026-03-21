@@ -35,7 +35,7 @@ const Ads = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/ads', {
+            const { data } = await axios.post('/ads', {
                 prompt: input,
                 platform: platform
             }, {
@@ -152,7 +152,7 @@ const Ads = () => {
                     {['TikTok', 'LinkedIn', 'Twitter', 'Google', 'Research'].map((p) => (
                         <div 
                             key={p} 
-                            onClick={()=>navigate(`/ai/ads?platform=${p}`)} 
+                            onClick={()=>navigate(`/ads?platform=${p}`)} 
                             className={`p-6 bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all cursor-pointer group text-center ${platform === p ? 'ring-2 ring-blue-500' : ''}`}
                         >
                             <div className={`w-12 h-12 rounded-xl mx-auto flex items-center justify-center mb-4 transition-all bg-gray-50 text-gray-400 group-hover:bg-blue-50 group-hover:text-blue-600`}>

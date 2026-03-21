@@ -44,7 +44,7 @@ const WritingAssistant = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/api/ai/writing-assistant', {
+            const { data } = await axios.post('/writing-assistant', {
                 prompt: input,
                 tool: tool
             }, {
@@ -159,7 +159,7 @@ const WritingAssistant = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {Object.entries(toolConfig).map(([key, item]) => (
-                        <div key={key} onClick={()=>navigate(`/ai/writing-assistant?tool=${key}`)} className="p-8 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                        <div key={key} onClick={()=>navigate(`/writing-assistant?tool=${key}`)} className="p-8 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                             <div className={`w-12 h-12 rounded-xl bg-${item.color}-50 text-${item.color}-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-all shadow-inner`}>
                                 <item.icon className='w-6 h-6' />
                             </div>

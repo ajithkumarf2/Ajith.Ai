@@ -19,12 +19,12 @@ app.use(cors())
 app.use(express.json())
 app.use(clerkMiddleware())
 
-//Routes (API call)
+//Root Route
 app.get('/', (req, res) => res.send('Server is Live!'))
 
 //Protected Routes
 app.use(requireAuth())
-app.use('/api/ai', aiRouter)
+app.use('/api', aiRouter)
 app.use('/api/user', userRouter)
 
 //Create Port
