@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Smile } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Smile } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const KidsScript = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('kids-script-generator', {
                 prompt: input,
                 tool: 'kids_script'
             }, {
@@ -102,3 +102,4 @@ const KidsScript = () => {
 };
 
 export default KidsScript;
+

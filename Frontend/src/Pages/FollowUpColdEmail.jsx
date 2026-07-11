@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Mail, Target, Search, MousePointer2 } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Mail, Target, Search, MousePointer2 } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const FollowUpColdEmail = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('follow-up-cold-email', {
                 prompt: input,
                 tool: "Follow-up Cold Email"
             }, {
@@ -126,12 +126,12 @@ const FollowUpColdEmail = () => {
                         <p className='text-gray-500 text-[17px]'>After re-engaging, build a deeper relationship.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-blue-600 font-bold hover:text-blue-800 transition-colors bg-blue-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/cold-email')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/cold-email')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Mail className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const FollowUpColdEmail = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/email-subject-lines')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/email-subject-lines')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const FollowUpColdEmail = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/sales-email-v2')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/sales-email-v2')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <MousePointer2 className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const FollowUpColdEmail = () => {
 };
 
 export default FollowUpColdEmail;
+
+

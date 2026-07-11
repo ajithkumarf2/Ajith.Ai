@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Megaphone, Target, Users, Zap } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Megaphone, Target, Users, Zap } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const CreativeAdCopy = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/ads', {
+            const { data } = await axios.post('creative-ad-copy', {
                 prompt: input,
                 platform: 'Creative'
             }, {
@@ -123,12 +123,12 @@ const CreativeAdCopy = () => {
                         <p className='text-gray-500 text-[17px]'>Once you have your copy, ensure your targeting is on point.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-green-600 font-bold hover:text-green-800 transition-colors bg-green-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/ad-targeting-helper')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/ad-targeting-helper')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -138,7 +138,7 @@ const CreativeAdCopy = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/persona-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/persona-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Users className='w-8 h-8' />
                         </div>
@@ -148,7 +148,7 @@ const CreativeAdCopy = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/slogan-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/slogan-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Zap className='w-8 h-8' />
                         </div>
@@ -164,3 +164,5 @@ const CreativeAdCopy = () => {
 };
 
 export default CreativeAdCopy;
+
+

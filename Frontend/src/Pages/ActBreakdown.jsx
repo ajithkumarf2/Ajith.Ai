@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Workflow, Target, FileText } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Workflow, Target, FileText } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const ActBreakdown = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('act-breakdown', {
                 prompt: input,
                 tool: "Movie Act Breakdown using Dan Harmon's Story Circle"
             }, {
@@ -126,12 +126,12 @@ const ActBreakdown = () => {
                         <p className='text-gray-500 text-[17px]'>After building the story cycle, start the scene production.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-violet-600 font-bold hover:text-violet-800 transition-colors bg-violet-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/scene-list-crafter')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/scene-list-crafter')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const ActBreakdown = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/beat-sheet-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/beat-sheet-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const ActBreakdown = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/character-development')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/character-development')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileText className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const ActBreakdown = () => {
 };
 
 export default ActBreakdown;
+
+

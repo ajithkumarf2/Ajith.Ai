@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Mail, FilePen, Mic, NotebookPenIcon, ActivitySquareIcon, MessageSquare, PenTool, Smile, Droplet, Video, BringToFront, Quote, NotepadTextDashed } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Mail, FilePen, Mic, NotebookPenIcon, ActivitySquareIcon, MessageSquare, PenTool, Smile, Droplet, Video, BringToFront, Quote, NotepadTextDashed } from 'lucide-react'
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -44,7 +44,7 @@ const WritingAssistant = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('writing-assistant', {
                 prompt: input,
                 tool: tool
             }, {
@@ -153,7 +153,7 @@ const WritingAssistant = () => {
                         <p className='text-gray-500 text-[17px]'>Complete your professional workflow with these other specialized modules.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-gray-600 font-bold hover:text-blue-800 transition-colors bg-gray-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
@@ -176,3 +176,4 @@ const WritingAssistant = () => {
 };
 
 export default WritingAssistant;
+

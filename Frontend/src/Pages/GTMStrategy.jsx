@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Target } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Target } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const GTMStrategy = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('gtm-strategy', {
                 prompt: input,
                 tool: 'gtm_strategy'
             }, {
@@ -102,3 +102,4 @@ const GTMStrategy = () => {
 };
 
 export default GTMStrategy;
+

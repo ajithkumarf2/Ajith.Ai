@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Lightbulb } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Lightbulb } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -17,7 +17,7 @@ const ExplainerVideoScript = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/generate-explainer-script', {
+            const { data } = await axios.post('yt-explainer-script', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -92,3 +92,4 @@ const ExplainerVideoScript = () => {
 };
 
 export default ExplainerVideoScript;
+

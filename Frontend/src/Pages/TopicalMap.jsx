@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Map, Atom, Layout } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Map, Atom, Layout } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const TopicalMap = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/topical-map', {
+            const { data } = await axios.post('topical-map', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -122,12 +122,12 @@ const TopicalMap = () => {
                         <p className='text-gray-500 text-[17px]'>Build authority with these supporting utilities.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-violet-600 font-bold hover:text-violet-800 transition-colors bg-violet-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/keyword-cluster')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/keyword-cluster')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Atom className='w-8 h-8' />
                         </div>
@@ -137,7 +137,7 @@ const TopicalMap = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/seo-guide')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/seo-guide')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Layout className='w-8 h-8' />
                         </div>
@@ -147,7 +147,7 @@ const TopicalMap = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/blog-content')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/blog-content')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -163,3 +163,5 @@ const TopicalMap = () => {
 };
 
 export default TopicalMap;
+
+

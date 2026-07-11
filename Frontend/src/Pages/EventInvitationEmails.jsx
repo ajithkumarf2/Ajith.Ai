@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, NotebookPenIcon } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, NotebookPenIcon } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const EventInvitationEmails = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('event-invitation-emails', {
                 prompt: input,
                 tool: 'event_invite'
             }, {
@@ -102,3 +102,4 @@ const EventInvitationEmails = () => {
 };
 
 export default EventInvitationEmails;
+

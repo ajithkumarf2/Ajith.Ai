@@ -17,7 +17,7 @@ const Community = () => {
     const fetchCreations = async () => {
         try {
             setLoading(true);
-            const { data } = await axios.get('/user/get-published-creations', {
+            const { data } = await axios.get('/api/user/get-published-creations', {
                 headers: { Authorization: `Bearer ${await getToken()}` }
             })
             if (data.success) {
@@ -33,7 +33,7 @@ const Community = () => {
 
     const imageLikeToggle = async (id) => {
         try {
-            const { data } = await axios.post('/user/toggle-like-creation', { id }, {
+            const { data } = await axios.post('/api/user/toggle-like-creation', { id }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
             })
             if (data.success) {
@@ -79,7 +79,7 @@ const Community = () => {
                          <LayoutGrid className='w-16 h-16 text-gray-200 mx-auto mb-6' />
                          <h3 className='text-2xl font-bold text-gray-800'>The gallery is quiet...</h3>
                          <p className='text-gray-500 max-w-sm mx-auto mt-2'>Be the first to publish your amazing AI creations to the community!</p>
-                         <button onClick={()=>navigate('/generate-images')} className='mt-8 bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700 transition-all'>
+                         <button onClick={()=>navigate('/ai/generate-images')} className='mt-8 bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-700 transition-all'>
                             Start Creating
                          </button>
                     </div>
@@ -150,3 +150,5 @@ const Community = () => {
 }
 
 export default Community
+
+

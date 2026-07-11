@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, PencilRuler, Search, Layout } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, PencilRuler, Search, Layout } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const ServiceDescriptions = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('service-descriptions', {
                 prompt: input,
                 tool: "Concise Service Summaries & Descriptions"
             }, {
@@ -126,12 +126,12 @@ const ServiceDescriptions = () => {
                         <p className='text-gray-500 text-[17px]'>After sharpening your descriptions, build the full context.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-rose-600 font-bold hover:text-rose-800 transition-colors bg-rose-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/full-service-page')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/full-service-page')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Layout className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const ServiceDescriptions = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/meta-tags')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/meta-tags')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Search className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const ServiceDescriptions = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/landing-page-visualizer')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/landing-page-visualizer')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ImageIcon className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const ServiceDescriptions = () => {
 };
 
 export default ServiceDescriptions;
+
+

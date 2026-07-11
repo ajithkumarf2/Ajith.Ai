@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, ImagePlus, ImageIcon, ImagePlay, BrainCog, BrainCircuit, PaintBucket, Camera, Brush, Layout, Palette } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, ImagePlus, ImageIcon, ImagePlay, BrainCog, BrainCircuit, PaintBucket, Camera, Brush, Layout, Palette } from 'lucide-react'
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -37,7 +37,7 @@ const ImagePromptGenerator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('image-prompts', {
                 prompt: input,
                 tool: `image_prompt_${tool}`
             }, {
@@ -163,7 +163,7 @@ const ImagePromptGenerator = () => {
                         <p className='text-gray-500 text-xl font-medium'>Switch between specialized prompt engines for different creative needs.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-gray-800 font-black hover:text-white hover:bg-gray-900 transition-all bg-white border border-gray-200 px-8 py-3.5 rounded-2xl text-sm shadow-sm'>
-                        Back to Library →
+                        Back to Library â†’
                      </button>
                 </div>
 
@@ -191,3 +191,4 @@ const ImagePromptGenerator = () => {
 };
 
 export default ImagePromptGenerator;
+

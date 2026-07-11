@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, BarChart3, TrendingUp, Users } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, BarChart3, TrendingUp, Users } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const CompetitiveLandscape = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/business', {
+            const { data } = await axios.post('competitive-landscape', {
                 prompt: input,
                 type: 'competitive_landscape'
             }, {
@@ -123,12 +123,12 @@ const CompetitiveLandscape = () => {
                         <p className='text-gray-500 text-[17px]'>Complete your market positioning and brand plan.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-orange-600 font-bold hover:text-orange-800 transition-colors bg-orange-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/trend-analysis')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/trend-analysis')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <TrendingUp className='w-8 h-8' />
                         </div>
@@ -138,7 +138,7 @@ const CompetitiveLandscape = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/persona-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/persona-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Users className='w-8 h-8' />
                         </div>
@@ -148,7 +148,7 @@ const CompetitiveLandscape = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/brand-strategy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/brand-strategy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -164,3 +164,5 @@ const CompetitiveLandscape = () => {
 };
 
 export default CompetitiveLandscape;
+
+

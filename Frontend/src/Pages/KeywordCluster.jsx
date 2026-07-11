@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Atom, Search, Layout } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Atom, Search, Layout } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const KeywordCluster = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/keyword-cluster', {
+            const { data } = await axios.post('keyword-cluster', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -122,12 +122,12 @@ const KeywordCluster = () => {
                         <p className='text-gray-500 text-[17px]'>Build topical authority with these advanced SEO utilities.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-teal-600 font-bold hover:text-teal-800 transition-colors bg-teal-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/topical-map')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/topical-map')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Search className='w-8 h-8' />
                         </div>
@@ -137,7 +137,7 @@ const KeywordCluster = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/seo-guide')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/seo-guide')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Layout className='w-8 h-8' />
                         </div>
@@ -147,7 +147,7 @@ const KeywordCluster = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/blog-topic-ideas')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/blog-topic-ideas')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -163,3 +163,5 @@ const KeywordCluster = () => {
 };
 
 export default KeywordCluster;
+
+

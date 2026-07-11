@@ -1,7 +1,7 @@
 import express from 'express'
 import cors from 'cors'
 import 'dotenv/config'
-import { clerkMiddleware, requireAuth } from '@clerk/express'
+import { clerkMiddleware } from '@clerk/express'
 import aiRouter from './routes/aiRoutes.js'
 import connectCloudinary from './configs/cloudinary.js'
 import userRouter from './routes/userRoutes.js'
@@ -19,12 +19,17 @@ app.use(cors())
 app.use(express.json())
 app.use(clerkMiddleware())
 
+// Request Logger
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
+    next();
+})
+
 //Root Route
 app.get('/', (req, res) => res.send('Server is Live!'))
 
 //Protected Routes
-app.use(requireAuth())
-app.use('/api', aiRouter)
+app.use('/api/ai', aiRouter)
 app.use('/api/user', userRouter)
 
 //Create Port

@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Tag } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Tag } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -17,7 +17,7 @@ const YTDescriptionTags = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/generate-description-tags', {
+            const { data } = await axios.post('yt-description-tags', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -92,3 +92,4 @@ const YTDescriptionTags = () => {
 };
 
 export default YTDescriptionTags;
+

@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Calculator, Target, FileText } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Calculator, Target, FileText } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const MathSolver = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('math-solver', {
                 prompt: input,
                 tool: "Expert mathematician - Step-by-Step Math Solver & Explainer"
             }, {
@@ -126,12 +126,12 @@ const MathSolver = () => {
                         <p className='text-gray-500 text-[17px]'>After solving math, get help with general homework or simplify scientific topics.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-purple-600 font-bold hover:text-purple-800 transition-colors bg-purple-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/homework-help')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/homework-help')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const MathSolver = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/scientific-report')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/scientific-report')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileText className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const MathSolver = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/study-assistant')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/study-assistant')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ArrowRight className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const MathSolver = () => {
 };
 
 export default MathSolver;
+
+

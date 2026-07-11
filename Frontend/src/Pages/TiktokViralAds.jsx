@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Music, Target, Video } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Music, Target, Video } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const TiktokViralAds = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/ads', {
+            const { data } = await axios.post('tiktok-viral-ads', {
                 prompt: input,
                 platform: 'TikTok'
             }, {
@@ -123,12 +123,12 @@ const TiktokViralAds = () => {
                         <p className='text-gray-500 text-[17px]'>Once you have a TikTok script, use these tools to scale your campaign.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-pink-600 font-bold hover:text-pink-800 transition-colors bg-pink-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/creative-ad-copy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/creative-ad-copy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -138,7 +138,7 @@ const TiktokViralAds = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ad-targeting-helper')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/ad-targeting-helper')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -148,7 +148,7 @@ const TiktokViralAds = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/video-intro-script')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/video-intro-script')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Video className='w-8 h-8' />
                         </div>
@@ -164,3 +164,5 @@ const TiktokViralAds = () => {
 };
 
 export default TiktokViralAds;
+
+

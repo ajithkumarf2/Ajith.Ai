@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, FileText, Pencil, Scissors } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, FileText, Pencil, Scissors } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const ParaphraseContent = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/paraphrase', {
+            const { data } = await axios.post('paraphrase', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -122,12 +122,12 @@ const ParaphraseContent = () => {
                         <p className='text-gray-500 text-[17px]'>Keep refining your text with these related utilities.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-emerald-600 font-bold hover:text-emerald-800 transition-colors bg-emerald-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/rewrite-article')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/rewrite-article')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileText className='w-8 h-8' />
                         </div>
@@ -137,7 +137,7 @@ const ParaphraseContent = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/rewrite-extreme')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/rewrite-extreme')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -147,7 +147,7 @@ const ParaphraseContent = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/rewrite-plagiarism-free')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/rewrite-plagiarism-free')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Scissors className='w-8 h-8' />
                         </div>
@@ -163,3 +163,5 @@ const ParaphraseContent = () => {
 };
 
 export default ParaphraseContent;
+
+

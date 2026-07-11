@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Video } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Video } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const LiveStreamScript = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('live-stream-script', {
                 prompt: input,
                 tool: 'live_script'
             }, {
@@ -102,3 +102,4 @@ const LiveStreamScript = () => {
 };
 
 export default LiveStreamScript;
+

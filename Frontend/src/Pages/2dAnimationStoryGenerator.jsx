@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Video, FileText, ImageIcon, Search, MessageSquare, VideoIcon, BookOpen } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Video, FileText, ImageIcon, Search, MessageSquare, VideoIcon, BookOpen } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const AnimationStoryGenerator2D = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('2d-story-generator', {
                 prompt: input,
                 tool: "2D Animation - Story Generator"
             }, {
@@ -123,12 +123,12 @@ const AnimationStoryGenerator2D = () => {
                         <p className='text-gray-500 text-[17px]'>Bring this story to life with these tools.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-emerald-600 font-bold hover:text-emerald-800 transition-colors bg-emerald-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/2d-video-script')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/2d-video-script')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileText className='w-8 h-8' />
                         </div>
@@ -138,7 +138,7 @@ const AnimationStoryGenerator2D = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/2d-characters-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/2d-characters-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -148,7 +148,7 @@ const AnimationStoryGenerator2D = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/2d-image-prompts')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/2d-image-prompts')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ImageIcon className='w-8 h-8' />
                         </div>
@@ -164,3 +164,5 @@ const AnimationStoryGenerator2D = () => {
 };
 
 export default AnimationStoryGenerator2D;
+
+

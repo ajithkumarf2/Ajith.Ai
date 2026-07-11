@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Brush } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Brush } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const BookCoverPrompts = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('book-cover-prompts', {
                 prompt: input,
                 tool: 'image_prompt_book_cover_prompts'
             }, {
@@ -105,3 +105,4 @@ const BookCoverPrompts = () => {
 };
 
 export default BookCoverPrompts;
+

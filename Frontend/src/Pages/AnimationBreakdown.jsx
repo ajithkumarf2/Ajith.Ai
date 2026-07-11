@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Video, Target, FileText, Camera } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Video, Target, FileText, Camera } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const AnimationBreakdown = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('animation-breakdown', {
                 prompt: input,
                 tool: "Animation Video Scenes & Shots Breakdown - Technical Director"
             }, {
@@ -126,12 +126,12 @@ const AnimationBreakdown = () => {
                         <p className='text-gray-500 text-[17px]'>Once you have a breakdown, generate your visual assets.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-indigo-600 font-bold hover:text-indigo-800 transition-colors bg-indigo-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/character-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/character-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const AnimationBreakdown = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/animation-ideas')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/animation-ideas')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ArrowRight className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const AnimationBreakdown = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/animation-story')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/animation-story')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const AnimationBreakdown = () => {
 };
 
 export default AnimationBreakdown;
+
+

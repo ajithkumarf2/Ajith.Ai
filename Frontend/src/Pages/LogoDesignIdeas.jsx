@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, BrainCog } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, BrainCog } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const LogoDesignIdeas = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('logo-design-ideas', {
                 prompt: input,
                 tool: 'image_prompt_logo_prompts'
             }, {
@@ -105,3 +105,4 @@ const LogoDesignIdeas = () => {
 };
 
 export default LogoDesignIdeas;
+

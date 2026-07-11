@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Layout } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Layout } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const PrintDesignPrompts = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('print-design-prompts', {
                 prompt: input,
                 tool: 'image_prompt_print_prompts'
             }, {
@@ -108,3 +108,4 @@ const PrintDesignPrompts = () => {
 };
 
 export default PrintDesignPrompts;
+

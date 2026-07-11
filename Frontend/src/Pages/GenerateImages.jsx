@@ -1,4 +1,4 @@
-import { Image as ImageIcon, Sparkles, Copy, Download, ArrowRight, Paintbrush, FileText, Film } from 'lucide-react'
+﻿import { Image as ImageIcon, Sparkles, Copy, Download, ArrowRight, Paintbrush, FileText, Film } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios';
 import { useAuth } from '@clerk/clerk-react';
@@ -24,7 +24,7 @@ const GenerateImages = () => {
         try {
             setLoading(true)
             const prompt = `Generate an image of ${input} in the style ${selectedStyle}`
-            const { data } = await axios.post('/generate-images', { prompt, publish },
+            const { data } = await axios.post('generate-images', { prompt, publish },
                 { headers: { Authorization: `Bearer ${await getToken()}` } })
 
             if (data.success) {
@@ -50,7 +50,7 @@ const GenerateImages = () => {
                     AI Image Engine
                 </h1>
                 <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
-                    Transform your wildest imaginations into stunning visual art. 
+                    Transform your wildest imaginations into stunning visual art.
                     From cinematic realism to whimsical anime, the canvas is yours.
                 </p>
             </div>
@@ -58,7 +58,7 @@ const GenerateImages = () => {
             {/* Form Section */}
             <div className="max-w-4xl mx-auto bg-white p-6 md:p-12 rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100">
                 <form onSubmit={onSubmitHandler} className="flex flex-col gap-10">
-                    
+
                     <div className="flex flex-col gap-4">
                         <label className="text-lg font-bold text-gray-800">
                             Describe the image you want to create
@@ -125,8 +125,8 @@ const GenerateImages = () => {
             {content && (
                 <div id="playground-result" className="max-w-4xl mx-auto mt-20 px-4 animate-in zoom-in-95 duration-500">
                     <div className='flex items-center justify-between mb-8'>
-                         <h2 className='text-2xl font-bold text-gray-900'>Your AI Creation</h2>
-                         <button 
+                        <h2 className='text-2xl font-bold text-gray-900'>Your AI Creation</h2>
+                        <button
                             onClick={() => {
                                 const link = document.createElement('a');
                                 link.href = content;
@@ -135,13 +135,13 @@ const GenerateImages = () => {
                                 toast.success("Downloading!");
                             }}
                             className='flex items-center gap-2 px-5 py-2.5 bg-blue-50 text-blue-600 rounded-xl font-bold hover:bg-blue-100 transition-colors shadow-sm'
-                         >
+                        >
                             <Download className='w-4 h-4' /> Download Image
-                         </button>
+                        </button>
                     </div>
                     <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 ring-1 ring-black/5 p-4">
                         <div className="w-full aspect-square md:aspect-video flex items-center justify-center rounded-2xl overflow-hidden bg-gray-50">
-                            <img src={content} alt="Generated AI" className='object-contain w-full h-full shadow-inner shadow-black/5'/>
+                            <img src={content} alt="Generated AI" className='object-contain w-full h-full shadow-inner shadow-black/5' />
                         </div>
                     </div>
                 </div>
@@ -150,19 +150,19 @@ const GenerateImages = () => {
             {/* Related Tools */}
             <div className="max-w-[1240px] mx-auto mt-40 px-6">
                 <div className='flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4'>
-                     <div>
+                    <div>
                         <h2 className="text-3xl font-bold text-gray-900 mb-3 tracking-tight border-none">Visual Design Suite</h2>
                         <p className='text-gray-500 text-[17px]'>Once you have your base image, use these tools to refine and enhance.</p>
-                     </div>
-                     <button onClick={()=>navigate('/ai')} className='text-blue-600 font-bold hover:text-blue-800 transition-colors bg-blue-50 px-6 py-2.5 rounded-full text-sm'>
-                        View More →
-                     </button>
+                    </div>
+                    <button onClick={() => navigate('/ai')} className='text-blue-600 font-bold hover:text-blue-800 transition-colors bg-blue-50 px-6 py-2.5 rounded-full text-sm'>
+                        View More â†’
+                    </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/remove-background')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={() => navigate('/ai/remove-background')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
-                             <Paintbrush className='w-8 h-8' />
+                            <Paintbrush className='w-8 h-8' />
                         </div>
                         <h3 className="text-2xl font-bold mb-4 text-gray-800">Background Remover</h3>
                         <p className="text-gray-400 leading-relaxed">
@@ -170,9 +170,9 @@ const GenerateImages = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/write-article')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={() => navigate('/ai/write-article')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
-                             <FileText className='w-8 h-8' />
+                            <FileText className='w-8 h-8' />
                         </div>
                         <h3 className="text-2xl font-bold mb-4 text-gray-800">Visual Storytelling</h3>
                         <p className="text-gray-400 leading-relaxed">
@@ -180,9 +180,9 @@ const GenerateImages = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/animation-breakdown')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={() => navigate('/ai/animation-breakdown')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
-                             <Film className='w-8 h-8' />
+                            <Film className='w-8 h-8' />
                         </div>
                         <h3 className="text-2xl font-bold mb-4 text-gray-800">Scene Breakdown</h3>
                         <p className="text-gray-400 leading-relaxed">

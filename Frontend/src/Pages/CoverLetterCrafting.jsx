@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, FileText, Target, Briefcase } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, FileText, Target, Briefcase } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const CoverLetterCrafting = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('cv-cover-letter-crafting', {
                 prompt: input,
                 tool: "CV & Cover Letter Crafting Specialist"
             }, {
@@ -126,12 +126,12 @@ const CoverLetterCrafting = () => {
                         <p className='text-gray-500 text-[17px]'>After crafting a cover letter, ensure your resume is perfectly matched.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-violet-600 font-bold hover:text-violet-800 transition-colors bg-violet-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/resume-builder-jd')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/resume-builder-jd')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const CoverLetterCrafting = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/job-interview-prep')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/job-interview-prep')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const CoverLetterCrafting = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/resume-writer')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/resume-writer')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ArrowRight className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const CoverLetterCrafting = () => {
 };
 
 export default CoverLetterCrafting;
+
+

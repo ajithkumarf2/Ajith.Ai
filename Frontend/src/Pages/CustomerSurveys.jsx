@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, ActivitySquareIcon } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, ActivitySquareIcon } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const CustomerSurveys = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('customer-surveys', {
                 prompt: input,
                 tool: 'customer_survey'
             }, {
@@ -102,3 +102,4 @@ const CustomerSurveys = () => {
 };
 
 export default CustomerSurveys;
+

@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Camera } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Camera } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const ProfessionalHeadshots = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('professional-headshots', {
                 prompt: input,
                 tool: 'image_prompt_headshot_prompts'
             }, {
@@ -105,3 +105,4 @@ const ProfessionalHeadshots = () => {
 };
 
 export default ProfessionalHeadshots;
+

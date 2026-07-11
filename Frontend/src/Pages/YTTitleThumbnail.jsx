@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, ImageIcon } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, ImageIcon } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -17,7 +17,7 @@ const YTTitleThumbnail = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/generate-title-thumb', {
+            const { data } = await axios.post('yt-title-thumbnail', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -92,3 +92,4 @@ const YTTitleThumbnail = () => {
 };
 
 export default YTTitleThumbnail;
+

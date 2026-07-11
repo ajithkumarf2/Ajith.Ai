@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Droplet } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Droplet } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const WhiteboardScript = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('whiteboard-animation-script', {
                 prompt: input,
                 tool: 'whiteboard_script'
             }, {
@@ -102,3 +102,4 @@ const WhiteboardScript = () => {
 };
 
 export default WhiteboardScript;
+

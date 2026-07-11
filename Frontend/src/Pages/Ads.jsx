@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Music, Linkedin, Twitter, Search, Target, MessageSquare } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Music, Linkedin, Twitter, Search, Target, MessageSquare } from 'lucide-react'
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -35,7 +35,7 @@ const Ads = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/ads', {
+            const { data } = await axios.post('ads', {
                 prompt: input,
                 platform: platform
             }, {
@@ -144,7 +144,7 @@ const Ads = () => {
                         <p className='text-gray-500 text-[17px]'>Tailor your ad strategy for different social networks.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-gray-600 font-bold hover:text-gray-800 transition-colors bg-gray-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
@@ -172,3 +172,4 @@ const Ads = () => {
 };
 
 export default Ads;
+

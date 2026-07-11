@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, BringToFront } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, BringToFront } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const TVBroadcastScript = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('tv-broadcast-script', {
                 prompt: input,
                 tool: 'tv_script'
             }, {
@@ -102,3 +102,4 @@ const TVBroadcastScript = () => {
 };
 
 export default TVBroadcastScript;
+

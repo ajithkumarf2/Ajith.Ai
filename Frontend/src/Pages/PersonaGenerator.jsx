@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Users, Target, BarChart3 } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Users, Target, BarChart3 } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const PersonaGenerator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/business', {
+            const { data } = await axios.post('persona-generator', {
                 prompt: input,
                 type: 'persona_generator'
             }, {
@@ -123,12 +123,12 @@ const PersonaGenerator = () => {
                         <p className='text-gray-500 text-[17px]'>Bring your personas to life with targeted strategy.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-indigo-600 font-bold hover:text-indigo-800 transition-colors bg-indigo-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/brand-strategy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/brand-strategy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -138,7 +138,7 @@ const PersonaGenerator = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/user-pain-points')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/user-pain-points')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -148,7 +148,7 @@ const PersonaGenerator = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/competitive-landscape')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/competitive-landscape')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <BarChart3 className='w-8 h-8' />
                         </div>
@@ -164,3 +164,5 @@ const PersonaGenerator = () => {
 };
 
 export default PersonaGenerator;
+
+

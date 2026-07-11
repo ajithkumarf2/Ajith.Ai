@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, PenTool } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, PenTool } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const ContentSimplifier = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('content-simplifier', {
                 prompt: input,
                 tool: 'content_simplifier'
             }, {
@@ -102,3 +102,4 @@ const ContentSimplifier = () => {
 };
 
 export default ContentSimplifier;
+

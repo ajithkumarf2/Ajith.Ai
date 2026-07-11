@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, PaintBucket } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, PaintBucket } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const ColoringBookPrompts = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('coloring-book-prompts', {
                 prompt: input,
                 tool: 'image_prompt_coloring_book'
             }, {
@@ -104,3 +104,4 @@ const ColoringBookPrompts = () => {
 };
 
 export default ColoringBookPrompts;
+

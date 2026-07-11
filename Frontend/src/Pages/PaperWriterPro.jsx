@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, NotepadTextDashed } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, NotepadTextDashed } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const PaperWriterPro = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('paper-writer-pro', {
                 prompt: input,
                 tool: 'paper_writer'
             }, {
@@ -102,3 +102,4 @@ const PaperWriterPro = () => {
 };
 
 export default PaperWriterPro;
+

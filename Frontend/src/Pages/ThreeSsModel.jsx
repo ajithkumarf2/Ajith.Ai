@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Zap, Target, Search, BarChart3, Activity } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Zap, Target, Search, BarChart3, Activity } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const ThreeSsModel = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('3ss-model', {
                 prompt: input,
                 tool: "3S's Marketing Model (Star-Story-Solution)"
             }, {
@@ -126,12 +126,12 @@ const ThreeSsModel = () => {
                         <p className='text-gray-500 text-[17px]'>After following the 3S's, expand your marketing further.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-emerald-600 font-bold hover:text-emerald-800 transition-colors bg-emerald-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/storybrand-model')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/storybrand-model')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const ThreeSsModel = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/insta-bio')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/insta-bio')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Target className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const ThreeSsModel = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/ad-copy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/ad-copy')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Activity className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const ThreeSsModel = () => {
 };
 
 export default ThreeSsModel;
+
+

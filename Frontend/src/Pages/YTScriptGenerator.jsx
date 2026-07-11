@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, FileText } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, FileText } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -17,7 +17,7 @@ const YTScriptGenerator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/generate-yt-script', {
+            const { data } = await axios.post('yt-script-generator', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -92,3 +92,4 @@ const YTScriptGenerator = () => {
 };
 
 export default YTScriptGenerator;
+

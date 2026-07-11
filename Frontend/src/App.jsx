@@ -326,9 +326,9 @@ const App = () => {
           <Route path='motivational-post' element={<MotivationalPost />} />
           <Route path='tiktok-caption' element={<TiktokCaption />} />
           <Route path='ads' element={<Ads />} />
-          <Route path='/ai/code' element={<CodeHelper />} />
-          <Route path='/ai/writing-assistant' element={<WritingAssistant />} />
-          <Route path='/ai/image-prompts' element={<ImagePromptGenerator />} />
+          <Route path='code' element={<CodeHelper />} />
+          <Route path='writing-assistant' element={<WritingAssistant />} />
+          <Route path='image-prompts' element={<ImagePromptGenerator />} />
           <Route path='redbubble-seo' element={<RedbubbleSEOGenerator/>}/>
           <Route path='ugc-script' element={<UGCAdScriptGenerator/>}/>
           <Route path='influencer-outreach' element={<InfluencerOutreachEmail/>}/>
@@ -487,6 +487,7 @@ const App = () => {
             <Route path='homework-help' element={<HomeworkHelp />} />
             <Route path='math-solver' element={<MathSolver />} />
             <Route path='study-assistant' element={<StudyAssistant />} />
+            <Route path='research-assistant' element={<ResearchAssistant />} />
             <Route path='grammar-style-rewriter' element={<GrammarStyleRewriter />} />
             <Route path='content-summarizer' element={<ContentSummarizer />} />
             <Route path='performance-appraisal-letter' element={<PerformanceAppraisalLetter />} />

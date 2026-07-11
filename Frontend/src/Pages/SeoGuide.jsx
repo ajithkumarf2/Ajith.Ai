@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Layout, Search, FileText } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Layout, Search, FileText } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const SeoGuide = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/seo-guide', {
+            const { data } = await axios.post('seo-guide', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -122,12 +122,12 @@ const SeoGuide = () => {
                         <p className='text-gray-500 text-[17px]'>Finalize your on-page strategy with these publishing tools.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-gray-600 font-bold hover:text-gray-800 transition-colors bg-gray-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/meta-tags')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/meta-tags')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Search className='w-8 h-8' />
                         </div>
@@ -137,7 +137,7 @@ const SeoGuide = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/seo-blog-post')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/seo-blog-post')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileText className='w-8 h-8' />
                         </div>
@@ -147,7 +147,7 @@ const SeoGuide = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/keyword-cluster')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/keyword-cluster')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Layout className='w-8 h-8' />
                         </div>
@@ -163,3 +163,5 @@ const SeoGuide = () => {
 };
 
 export default SeoGuide;
+
+

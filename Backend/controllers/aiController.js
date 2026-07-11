@@ -10,17 +10,45 @@ const require = createRequire(import.meta.url);
 const { PDFParse } = require('pdf-parse');
 
 //Connect GeminiAi
-const AI = new OpenAI({
+const openaiClient = new OpenAI({
     apiKey: process.env.GEMINI_API_KEY,
     baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/"
 });
 
+// A wrapper to handle 429 rate limit with retry and backoff
+const AI = {
+    chat: {
+        completions: {
+            create: async (params) => {
+                let retries = 5;
+                let delay = 1000; // start with 1 second delay
+                while (retries > 0) {
+                    try {
+                        return await openaiClient.chat.completions.create(params);
+                    } catch (error) {
+                        const isRateLimit = error.status === 429 || 
+                                            (error.message && error.message.includes('429')) || 
+                                            error.statusCode === 429;
+                        if (isRateLimit) {
+                            retries--;
+                            if (retries === 0) throw error;
+                            console.warn(`Gemini API 429 rate limit encountered. Retrying in ${delay}ms... (${retries} retries left)`);
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            delay *= 2.5; // exponential backoff
+                        } else {
+                            throw error;
+                        }
+                    }
+                }
+            }
+        }
+    }
+};
+
 // Generate Article
 export const generateArticle = async (req, res) => {
-    console.log("Inside generateArticle controller")
     try {
-        const { userId } = req.auth();
-        console.log("UserID from auth:", userId)
+        const { userId } = req.auth;
         const { prompt, length } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -31,7 +59,7 @@ export const generateArticle = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{
                 role: "user",
                 content: prompt,
@@ -66,7 +94,7 @@ export const generateArticle = async (req, res) => {
 //Blog-Title
 export const generateBlogTitle = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -77,7 +105,7 @@ export const generateBlogTitle = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: prompt, },],
             temperature: 0.7,
             max_tokens: 100,
@@ -108,7 +136,7 @@ export const generateBlogTitle = async (req, res) => {
 //Book-Title
 export const generateBookTitle = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -119,7 +147,7 @@ export const generateBookTitle = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate catchy book titles for: ${prompt}`, },],
             temperature: 0.7,
             max_tokens: 100,
@@ -150,7 +178,7 @@ export const generateBookTitle = async (req, res) => {
 //Generate Image
 export const generateImage = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, publish } = req.body;
         const plan = req.plan;
 
@@ -186,7 +214,7 @@ export const generateImage = async (req, res) => {
 //Remove Image Background
 export const removeImageBackground = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const image = req.file;
         const plan = req.plan;
 
@@ -221,7 +249,7 @@ export const removeImageBackground = async (req, res) => {
 //Remove Image Object
 export const removeImageObject = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { object } = req.body;
         const image = req.file;
         const plan = req.plan;
@@ -254,7 +282,7 @@ export const removeImageObject = async (req, res) => {
 //Resume Review
 export const resumeReview = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const resume = req.file;
         const plan = req.plan;
 
@@ -278,7 +306,7 @@ export const resumeReview = async (req, res) => {
         Content:\n\n${pdfData.text}`;
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{
                 role: "user",
                 content: prompt,
@@ -304,7 +332,7 @@ export const resumeReview = async (req, res) => {
 //Blog-Topic-Ideas
 export const generateBlogTopicIdeas = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -315,7 +343,7 @@ export const generateBlogTopicIdeas = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 10 creative blog topic ideas about: ${prompt}`, },],
             temperature: 0.7,
             max_tokens: 500,
@@ -346,7 +374,7 @@ export const generateBlogTopicIdeas = async (req, res) => {
 //Image-Brief-For-Blog
 export const generateImageBrief = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -357,7 +385,7 @@ export const generateImageBrief = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a detailed image brief and AI image generation prompt for a blog post about: ${prompt}. The brief should include style, color palette, and composition.`, },],
             temperature: 0.7,
             max_tokens: 500,
@@ -388,7 +416,7 @@ export const generateImageBrief = async (req, res) => {
 //Blog-Content
 export const generateBlogContent = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -399,7 +427,7 @@ export const generateBlogContent = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write a high-quality, engaging blog post about: ${prompt}. Use a balanced, informative tone and include relevant headings.`, },],
             temperature: 0.7,
             max_tokens: 1500,
@@ -430,7 +458,7 @@ export const generateBlogContent = async (req, res) => {
 //Blog-Outline
 export const generateBlogOutline = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -441,7 +469,7 @@ export const generateBlogOutline = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a comprehensive blog post outline for the topic: ${prompt}. Include a catchy introduction, main talking points, and a conclusion.`, },],
             temperature: 0.7,
             max_tokens: 800,
@@ -472,14 +500,14 @@ export const generateBlogOutline = async (req, res) => {
 // Human Written blog post
 export const generateHumanBlog = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write a blog post about "${prompt}" that sounds truly human. Use personal anecdotes (simulated), varying sentence lengths, a conversational tone, and avoid robotic listicles. Focus on storytelling and emotional connection.`, },],
             temperature: 0.8,
             max_tokens: 1500,
@@ -495,14 +523,14 @@ export const generateHumanBlog = async (req, res) => {
 // SEO-Optimized blog post
 export const generateSeoBlog = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, keywords } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write an SEO-optimized blog post about "${prompt}". Naturally integrate the following keywords: ${keywords}. Use H2 and H3 tags, a clear meta description at the end, and focus on high-intent search phrases.`, },],
             temperature: 0.6,
             max_tokens: 1500,
@@ -518,14 +546,14 @@ export const generateSeoBlog = async (req, res) => {
 // Advanced Blog post
 export const generateAdvancedBlog = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write an advanced, deep-dive blog post about "${prompt}". Use professional terminology, include a "Key Takeaways" section, an FAQ, and provide deep insights that go beyond surface-level information.`, },],
             temperature: 0.5,
             max_tokens: 2000,
@@ -541,14 +569,14 @@ export const generateAdvancedBlog = async (req, res) => {
 // Rewrite Article with Keywords
 export const rewriteArticleKeywords = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, keywords } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Rewrite the following article to make it more engaging while naturally incorporating these keywords: ${keywords}. Article: ${prompt}`, },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -564,14 +592,14 @@ export const rewriteArticleKeywords = async (req, res) => {
 // Quick 1-Click Blog post
 export const generateQuickBlog = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate a quick, concise, and ready-to-publish blog post on: "${prompt}". Keep it under 600 words but ensure it is informative and well-structured.`, },],
             temperature: 0.7,
             max_tokens: 800,
@@ -587,14 +615,14 @@ export const generateQuickBlog = async (req, res) => {
 // Blog Content Calendar
 export const generateBlogCalendar = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a 4-week blog content calendar for the niche: "${prompt}". For each week, provide 2 blog titles, a brief summary of the post, and suggested keywords to target. Format it as a clear weekly plan.`, },],
             temperature: 0.7,
             max_tokens: 1500,
@@ -610,14 +638,14 @@ export const generateBlogCalendar = async (req, res) => {
 // YT Script Outline Generator
 export const generateYTScriptOutline = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a detailed YouTube script outline for the video topic: "${prompt}". Include a Hook, Intro, 3-5 Main Points with sub-points, a Mid-roll Call to Action, and an Outro.`, },],
             temperature: 0.7,
             max_tokens: 1000,
@@ -633,14 +661,14 @@ export const generateYTScriptOutline = async (req, res) => {
 // YT Hook & Intro Maker
 export const generateYTHookIntro = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 3 viral hook options and a matching intro script for a YouTube video about: "${prompt}". Focus on grabbing attention in the first 3 seconds.`, },],
             temperature: 0.8,
             max_tokens: 800,
@@ -656,14 +684,14 @@ export const generateYTHookIntro = async (req, res) => {
 // YT Research Questions Generator
 export const generateYTResearchQuestions = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 10 deep research questions a YouTuber should answer or investigate to make the best possible video about: "${prompt}". Focus on finding unique angles and data points.`, },],
             temperature: 0.7,
             max_tokens: 800,
@@ -679,14 +707,14 @@ export const generateYTResearchQuestions = async (req, res) => {
 // YouTube Audience Analysis
 export const generateYTAudienceAnalysis = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Analyze the potential target audience for a YouTube channel about: "${prompt}". Identify their demographics, pain points, what they value, and which other creators they likely watch.`, },],
             temperature: 0.7,
             max_tokens: 1000,
@@ -702,14 +730,14 @@ export const generateYTAudienceAnalysis = async (req, res) => {
 // Funny Short Script Generator
 export const generateFunnyShortScript = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write a funny, relatable short script for a 60-second video (Shorts/TikTok/Reels) about: "${prompt}". Use humor, quick dialogue, and specify camera cuts or visual cues.`, },],
             temperature: 0.9,
             max_tokens: 800,
@@ -725,14 +753,14 @@ export const generateFunnyShortScript = async (req, res) => {
 // Video Intro Script Creator
 export const generateVideoIntroScript = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create 3 professional video intro script versions for: "${prompt}". Include one High-Energy version, one Professional version, and one Curiosity-Gap version.`, },],
             temperature: 0.7,
             max_tokens: 800,
@@ -748,14 +776,14 @@ export const generateVideoIntroScript = async (req, res) => {
 // Script for Podcasting
 export const generatePodcastScript = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a professional podcast episode script or segment outline for the topic: "${prompt}". Include an intro theme transition, main interview or solo talking points, and a sign-off.`, },],
             temperature: 0.7,
             max_tokens: 1500,
@@ -771,14 +799,14 @@ export const generatePodcastScript = async (req, res) => {
 // Viral Shorts/Reels Script
 export const generateViralShortsScript = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write a high-retention viral script for a 30-45 second Reel or Short about: "${prompt}". Focus on a fast pace, text-on-screen cues, and a loop-friendly ending.`, },],
             temperature: 0.8,
             max_tokens: 800,
@@ -794,14 +822,14 @@ export const generateViralShortsScript = async (req, res) => {
 // All-in-One YT Content
 export const generateYTAllInOne = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate a complete YouTube package for the topic: "${prompt}". Include: 5 Catchy Titles, a Detailed Description with SEO keywords, 10 Video Tags, and a structured Script Outline.`, },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -817,14 +845,14 @@ export const generateYTAllInOne = async (req, res) => {
 // Script for YouTube Video
 export const generateYTScript = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write a full, engaging YouTube video script for the topic: "${prompt}". Include narration, visual cues, and a strong call to action.`, },],
             temperature: 0.7,
             max_tokens: 2500,
@@ -840,14 +868,14 @@ export const generateYTScript = async (req, res) => {
 // YT Idea & Content Planner
 export const generateYTPlanner = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a comprehensive content plan for a YouTube channel focusing on: "${prompt}". Include 10 video ideas, target audience persona, and a posting schedule.`, },],
             temperature: 0.7,
             max_tokens: 1500,
@@ -863,14 +891,14 @@ export const generateYTPlanner = async (req, res) => {
 // Youtube Tag Generator
 export const generateYTTags = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 30 highly relevant, SEO-optimized tags for a YouTube video about: "${prompt}". Provide them as a comma-separated list.`, },],
             temperature: 0.6,
             max_tokens: 500,
@@ -886,14 +914,14 @@ export const generateYTTags = async (req, res) => {
 // Explainer Video Script
 export const generateExplainerScript = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write a clear and engaging explainer video script for: "${prompt}". Focus on simplifying complex concepts for a general audience.`, },],
             temperature: 0.7,
             max_tokens: 1500,
@@ -909,14 +937,14 @@ export const generateExplainerScript = async (req, res) => {
 // Shorts & Reels Creator
 export const generateShortsCreator = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 5 viral short-form video ideas (Shorts/Reels) for: "${prompt}". For each, include a hook, a quick value point, and a CTA.`, },],
             temperature: 0.8,
             max_tokens: 1000,
@@ -932,14 +960,14 @@ export const generateShortsCreator = async (req, res) => {
 // Description & Tags
 export const generateDescriptionTags = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write an SEO-optimized YouTube video description and generate 15 relevant tags for a video about: "${prompt}".`, },],
             temperature: 0.7,
             max_tokens: 1000,
@@ -955,14 +983,14 @@ export const generateDescriptionTags = async (req, res) => {
 // Youtube Script Creator
 export const generateYTQuickScript = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a professional YouTube script for: "${prompt}". Differentiate from a standard script by focusing on high-retention structural beats.`, },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -978,14 +1006,14 @@ export const generateYTQuickScript = async (req, res) => {
 // Title & Thumbnail Ideas
 export const generateTitleThumb = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 5 catchy YouTube titles and 5 detailed thumbnail visual concepts for a video about: "${prompt}". Focus on high click-through rates.`, },],
             temperature: 0.8,
             max_tokens: 1000,
@@ -1001,14 +1029,14 @@ export const generateTitleThumb = async (req, res) => {
 // Timestamps
 export const generateTimestamps = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate a logical set of video timestamps for a YouTube video outline about: "${prompt}". Break it down into clear sections with time placeholders.`, },],
             temperature: 0.6,
             max_tokens: 800,
@@ -1024,14 +1052,14 @@ export const generateTimestamps = async (req, res) => {
 // Rewriting Tools
 export const rewriteArticle = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Rewrite the following article to improve its flow, tone, and readability while keeping the core message identical: ${prompt}`, },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1046,14 +1074,14 @@ export const rewriteArticle = async (req, res) => {
 
 export const paraphraseContent = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Paraphrase the following content to make it sound unique and fresh without changing its meaning: ${prompt}`, },],
             temperature: 0.8,
             max_tokens: 1500,
@@ -1068,14 +1096,14 @@ export const paraphraseContent = async (req, res) => {
 
 export const rewriteExtreme = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Perform an extreme AI rewrite of the following content. Transform the style, vocabulary, and structure completely while preserving the central facts and information: ${prompt}`, },],
             temperature: 1.0,
             max_tokens: 2000,
@@ -1090,14 +1118,14 @@ export const rewriteExtreme = async (req, res) => {
 
 export const rewritePlagiarismFree = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Rewrite the following text to ensure it is 100% plagiarism-free and original while maintaining high professional quality: ${prompt}`, },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1113,14 +1141,14 @@ export const rewritePlagiarismFree = async (req, res) => {
 // SEO Tools
 export const generateKeywordCluster = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Perform keyword clustering for the search term: "${prompt}". Group keywords into logical clusters, identify the search intent for each group, and suggest a content piece for each cluster.`, },],
             temperature: 0.5,
             max_tokens: 1500,
@@ -1135,14 +1163,14 @@ export const generateKeywordCluster = async (req, res) => {
 
 export const generateSeoGuide = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a comprehensive On-Page SEO guide for a blog post about: "${prompt}". Include recommended H1, H2, H3 tags, related keywords to include, internal linking opportunities, and schema markup suggestions.`, },],
             temperature: 0.6,
             max_tokens: 1500,
@@ -1157,14 +1185,14 @@ export const generateSeoGuide = async (req, res) => {
 
 export const generateQuoraAnswer = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write a helpful, detailed, and non-spammy Quora answer for the following question: "${prompt}". Naturally mention our tool or niche where appropriate and provide genuine value.`, },],
             temperature: 0.7,
             max_tokens: 1000,
@@ -1179,14 +1207,14 @@ export const generateQuoraAnswer = async (req, res) => {
 
 export const generateTopicalMap = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a topical map for "${prompt}" to build authority. Map out the main pillars and sub-topics required to become a topical expert in this niche.`, },],
             temperature: 0.5,
             max_tokens: 1500,
@@ -1201,14 +1229,14 @@ export const generateTopicalMap = async (req, res) => {
 
 export const generateMetaTags = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 3 options for an SEO-optimized Meta Title and Meta Description for a page about: "${prompt}". Ensure they meet character limit best practices (60 for title, 160 for desc).`, },],
             temperature: 0.7,
             max_tokens: 800,
@@ -1224,14 +1252,14 @@ export const generateMetaTags = async (req, res) => {
 // Social Media Tools
 export const generateInstaBio = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 5 creative Instagram bio options and 3 potential page names for a niche or brand focusing on: "${prompt}". Include emojis and a clear value proposition.`, },],
             temperature: 0.8,
             max_tokens: 800,
@@ -1246,14 +1274,14 @@ export const generateInstaBio = async (req, res) => {
 
 export const generateSocialCalendar = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Create a 4-week social media content calendar for "${prompt}". Include 3 posts per week with suggested visuals, captions, and platform targets (Insta, FB, LinkedIn).`, },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1268,14 +1296,14 @@ export const generateSocialCalendar = async (req, res) => {
 
 export const generateReplies = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, platform } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 3 professional and engaging reply options for a ${platform} post/comment: "${prompt}".`, },],
             temperature: 0.7,
             max_tokens: 800,
@@ -1290,14 +1318,14 @@ export const generateReplies = async (req, res) => {
 
 export const generateMotivationalPost = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Write 5 original and inspiring motivational post captions for social media related to: "${prompt}". Include relevant hashtags.`, },],
             temperature: 0.9,
             max_tokens: 1000,
@@ -1312,14 +1340,14 @@ export const generateMotivationalPost = async (req, res) => {
 
 export const generateTikTokCaption = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate 5 viral-style TikTok caption options for a video about: "${prompt}". Include trending emojis, a hook, and a list of 10 relevant niche hashtags.`, },],
             temperature: 0.8,
             max_tokens: 800,
@@ -1335,7 +1363,7 @@ export const generateTikTokCaption = async (req, res) => {
 // E-commerce Tools
 export const generateEcommerceResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, type } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1375,7 +1403,7 @@ export const generateEcommerceResponse = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: systemPrompt },],
             temperature: 0.7,
             max_tokens: 1500,
@@ -1391,14 +1419,14 @@ export const generateEcommerceResponse = async (req, res) => {
 // Advertising Tools
 export const generateAdsResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, platform } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Generate high-converting ${platform} ad copy and targeting suggestions for: "${prompt}". Include a hook, main benefit, and CTR-focused CTA.`, },],
             temperature: 0.8,
             max_tokens: 1500,
@@ -1414,7 +1442,7 @@ export const generateAdsResponse = async (req, res) => {
 // Business Tools
 export const generateBusinessResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, type } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1448,7 +1476,7 @@ export const generateBusinessResponse = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: systemPrompt },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1464,7 +1492,7 @@ export const generateBusinessResponse = async (req, res) => {
 // Product Tools
 export const generateProductResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, type } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1493,7 +1521,7 @@ export const generateProductResponse = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: systemPrompt },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1509,14 +1537,14 @@ export const generateProductResponse = async (req, res) => {
 // Code Tools
 export const generateCodeResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, action } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Perform the following code action: "${action}" on this code/requirement: "${prompt}". Explain the changes if applicable.`, },],
             temperature: 0.3,
             max_tokens: 2000,
@@ -1532,7 +1560,7 @@ export const generateCodeResponse = async (req, res) => {
 // HR Tools
 export const generateHRResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, type } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1599,7 +1627,7 @@ export const generateHRResponse = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: systemPrompt },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1615,7 +1643,7 @@ export const generateHRResponse = async (req, res) => {
 // Support & FAQ Tools
 export const generateSupportResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, type } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1661,7 +1689,7 @@ export const generateSupportResponse = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: systemPrompt },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1677,7 +1705,7 @@ export const generateSupportResponse = async (req, res) => {
 // Quiz & Education Tools
 export const generateQuizResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, type } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1726,7 +1754,7 @@ export const generateQuizResponse = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: systemPrompt },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1742,7 +1770,7 @@ export const generateQuizResponse = async (req, res) => {
 // Filmmaking & Media Tools
 export const generateFilmmakingResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, type } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1806,7 +1834,7 @@ export const generateFilmmakingResponse = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: systemPrompt },],
             temperature: 0.8,
             max_tokens: 2000,
@@ -1822,7 +1850,7 @@ export const generateFilmmakingResponse = async (req, res) => {
 // Sales Tools
 export const generateSalesResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, type } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1844,7 +1872,7 @@ export const generateSalesResponse = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: systemPrompt },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1860,7 +1888,7 @@ export const generateSalesResponse = async (req, res) => {
 // Academic & Research Tools
 export const generateAcademicResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, type } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
@@ -1900,7 +1928,7 @@ export const generateAcademicResponse = async (req, res) => {
         }
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: systemPrompt },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1916,14 +1944,14 @@ export const generateAcademicResponse = async (req, res) => {
 // Marketing & Writing Assistant
 export const generateWritingAssistantResponse = async (req, res) => {
     try {
-        const { userId } = req.auth();
+        const { userId } = req.auth;
         const { prompt, tool } = req.body;
         const plan = req.plan;
         const free_usage = req.free_usage;
         if (plan !== 'premium' && free_usage >= 10) return res.json({ success: false, message: 'Limit reached.' });
 
         const response = await AI.chat.completions.create({
-            model: 'gemini-1.5-flash',
+            model: 'gemini-2.0-flash',
             messages: [{ role: "user", content: `Act as a professional assistant and perform this task: "${tool}" for this topic/input: "${prompt}".`, },],
             temperature: 0.7,
             max_tokens: 2000,
@@ -1935,6 +1963,7 @@ export const generateWritingAssistantResponse = async (req, res) => {
         res.json({ success: true, content })
     } catch (error) { res.json({ success: false, message: error.message }) }
 }
+
 
 
 

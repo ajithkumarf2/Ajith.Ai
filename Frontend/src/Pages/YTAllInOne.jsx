@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Layers } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Layers } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -17,7 +17,7 @@ const YTAllInOne = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/generate-yt-all-in-one', {
+            const { data } = await axios.post('yt-all-in-one', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -92,3 +92,4 @@ const YTAllInOne = () => {
 };
 
 export default YTAllInOne;
+

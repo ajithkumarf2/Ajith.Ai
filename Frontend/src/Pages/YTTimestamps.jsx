@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Clock } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Clock } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -17,7 +17,7 @@ const YTTimestamps = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/generate-timestamps', {
+            const { data } = await axios.post('yt-timestamps', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -92,3 +92,4 @@ const YTTimestamps = () => {
 };
 
 export default YTTimestamps;
+

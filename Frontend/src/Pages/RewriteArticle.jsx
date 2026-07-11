@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, FileText, Pencil, Scissors, Hash } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, FileText, Pencil, Scissors, Hash } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const RewriteArticle = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/rewrite-article', {
+            const { data } = await axios.post('rewrite-article', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -122,12 +122,12 @@ const RewriteArticle = () => {
                         <p className='text-gray-500 text-[17px]'>Keep refining your text with these related utilities.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-fuchsia-600 font-bold hover:text-fuchsia-800 transition-colors bg-fuchsia-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/paraphrase')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/paraphrase')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Pencil className='w-8 h-8' />
                         </div>
@@ -137,7 +137,7 @@ const RewriteArticle = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/quick-blog-post')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/quick-blog-post')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -147,7 +147,7 @@ const RewriteArticle = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/blog-titles')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/blog-titles')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Hash className='w-8 h-8' />
                         </div>
@@ -163,3 +163,5 @@ const RewriteArticle = () => {
 };
 
 export default RewriteArticle;
+
+

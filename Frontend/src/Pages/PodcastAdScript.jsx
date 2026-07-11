@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Mic } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Mic } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const PodcastAdScript = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('podcast-ad-script', {
                 prompt: input,
                 tool: 'podcast_ad'
             }, {
@@ -102,3 +102,4 @@ const PodcastAdScript = () => {
 };
 
 export default PodcastAdScript;
+

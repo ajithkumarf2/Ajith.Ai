@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Smile, Layout as LayoutIcon, Video as VideoIcon } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Smile, Layout as LayoutIcon, Video as VideoIcon } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const FunnyShortScript = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/funny-short-script', {
+            const { data } = await axios.post('funny-short-script', {
                 prompt: input
             }, {
                 headers: { Authorization: `Bearer ${await getToken()}` }
@@ -58,7 +58,7 @@ const FunnyShortScript = () => {
                 <form onSubmit={onSubmitHandler} className="flex flex-col gap-10">
                     <div className="flex flex-col gap-4">
                         <label className="text-lg font-bold text-gray-800">
-                             What’s the situation or joke?
+                             Whatâ€™s the situation or joke?
                         </label>
                         <textarea
                             onChange={(e) => setInput(e.target.value)}
@@ -122,12 +122,12 @@ const FunnyShortScript = () => {
                         <p className='text-gray-500 text-[17px]'>Build momentum for your short-form content.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-lime-600 font-bold hover:text-lime-800 transition-colors bg-lime-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/yt-hook-intro')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/yt-hook-intro')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -137,7 +137,7 @@ const FunnyShortScript = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/yt-script-outline')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/yt-script-outline')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <LayoutIcon className='w-8 h-8' />
                         </div>
@@ -147,7 +147,7 @@ const FunnyShortScript = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/yt-title-thumbnail')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/yt-title-thumbnail')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <VideoIcon className='w-8 h-8' />
                         </div>
@@ -163,3 +163,5 @@ const FunnyShortScript = () => {
 };
 
 export default FunnyShortScript;
+
+

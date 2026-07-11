@@ -20,7 +20,7 @@ const AnimationCharacters2D = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('2d-characters-generator', {
                 prompt: input,
                 tool: "2D Animation - Characters Generator"
             }, {
@@ -59,7 +59,7 @@ const AnimationCharacters2D = () => {
                 <form onSubmit={onSubmitHandler} className="flex flex-col gap-10">
                     <div className="flex flex-col gap-4">
                         <label className="text-lg font-bold text-gray-800">
-                             Enter your story or character ideas
+                            Enter your story or character ideas
                         </label>
                         <textarea
                             onChange={(e) => setInput(e.target.value)}
@@ -89,24 +89,24 @@ const AnimationCharacters2D = () => {
             {content && (
                 <div id="playground-result" className="max-w-4xl mx-auto mt-20 px-4 animate-in fade-in slide-in-from-bottom-10 duration-700">
                     <div className='flex items-center justify-between mb-8'>
-                         <h2 className='text-2xl font-bold text-gray-900'>Character Descriptions</h2>
-                         <button 
+                        <h2 className='text-2xl font-bold text-gray-900'>Character Descriptions</h2>
+                        <button
                             type="button"
                             onClick={() => {
                                 navigator.clipboard.writeText(content);
                                 toast.success("Copied!");
                             }}
                             className='flex items-center gap-2 px-5 py-2.5 bg-amber-50 text-amber-600 rounded-xl font-bold hover:bg-amber-100 transition-colors shadow-sm'
-                         >
+                        >
                             <Copy className='w-4 h-4' /> Copy List
-                         </button>
+                        </button>
                     </div>
                     <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 ring-1 ring-black/5">
                         <div className='bg-gray-50/50 px-10 py-5 border-b border-gray-100 flex items-center justify-between'>
-                             <div className='flex items-center gap-2'>
+                            <div className='flex items-center gap-2'>
                                 <Users className='w-4 h-4 text-amber-500' />
                                 <span className='text-[11px] font-black uppercase tracking-[0.2em] text-gray-400'>2D Casting</span>
-                             </div>
+                            </div>
                         </div>
                         <div className="p-10 md:p-14 prose max-w-none text-gray-700 leading-relaxed text-lg">
                             <Markdown>{content}</Markdown>
@@ -118,19 +118,19 @@ const AnimationCharacters2D = () => {
             {/* Related Tools */}
             <div className="max-w-[1240px] mx-auto mt-40 px-6">
                 <div className='flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4'>
-                     <div>
+                    <div>
                         <h2 className="text-3xl font-bold text-gray-900 mb-3 tracking-tight border-none">Workflow Steps</h2>
                         <p className='text-gray-500 text-[17px]'>Once you have your characters, build the world around them.</p>
-                     </div>
-                     <button type="button" onClick={()=>navigate('/ai')} className='text-amber-600 font-bold hover:text-amber-800 transition-colors bg-amber-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
-                     </button>
+                    </div>
+                    <button type="button" onClick={() => navigate('/ai')} className='text-amber-600 font-bold hover:text-amber-800 transition-colors bg-amber-50 px-6 py-2.5 rounded-full text-sm'>
+                        Back to Hub â†’
+                    </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/2d-image-prompts')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/2d-image-prompts')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
-                             <ImageIcon className='w-8 h-8' />
+                            <ImageIcon className='w-8 h-8' />
                         </div>
                         <h3 className="text-2xl font-bold mb-4 text-gray-800">Visual Setup</h3>
                         <p className="text-gray-400 leading-relaxed">
@@ -138,23 +138,23 @@ const AnimationCharacters2D = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/2d-video-script')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/2d-video-script')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
-                             <Video className='w-8 h-8' />
+                            <Video className='w-8 h-8' />
                         </div>
                         <h3 className="text-2xl font-bold mb-4 text-gray-800">Story Script</h3>
                         <p className="text-gray-400 leading-relaxed">
-                             Build a fun script with your characters' dialogue and narration.
+                            Build a fun script with your characters' dialogue and narration.
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/2d-story-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/2d-story-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
-                             <Sparkles className='w-8 h-8' />
+                            <Sparkles className='w-8 h-8' />
                         </div>
                         <h3 className="text-2xl font-bold mb-4 text-gray-800">Story Architect</h3>
                         <p className="text-gray-400 leading-relaxed">
-                             Build a complete children's story around your characters.
+                            Build a complete children's story around your characters.
                         </p>
                     </div>
                 </div>
@@ -164,3 +164,5 @@ const AnimationCharacters2D = () => {
 };
 
 export default AnimationCharacters2D;
+
+

@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, FileText, Image, Film } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, FileText, Image, Film } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -28,7 +28,7 @@ const WriteArticle = () => {
         try {
             setLoading(true)
             const prompt = `Write an article about ${input} in ${selectedLength.text} length`
-            const { data } = await axios.post('/write-article', {
+            const { data } = await axios.post('write-article', {
                 prompt,
                 length: selectedLength.length
             }, {
@@ -103,7 +103,7 @@ const WriteArticle = () => {
                     <div className="text-center pt-4">
                         <button
                             disabled={loading}
-                            className="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white px-12 py-5 rounded-2xl font-bold text-lg shadow-lg hover:shadow-2xl hover:translate-y-[-2px] transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                            className="w-full bg-linear-to-r from-purple-600 to-indigo-600 text-white px-12 py-5 rounded-2xl font-bold text-lg shadow-lg hover:shadow-2xl hover:translate-y-[-2px] transition-all active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                         >
                             {loading ? (
                                 <span className='w-6 h-6 rounded-full border-3 border-white border-t-transparent animate-spin'></span>
@@ -119,26 +119,26 @@ const WriteArticle = () => {
             {content && (
                 <div id="playground-result" className="max-w-4xl mx-auto mt-20 px-4 animate-in fade-in slide-in-from-bottom-10 duration-700">
                     <div className='flex items-center justify-between mb-8'>
-                         <h2 className='text-2xl font-bold text-gray-900'>Your Article Result</h2>
-                         <button 
+                        <h2 className='text-2xl font-bold text-gray-900'>Your Article Result</h2>
+                        <button
                             onClick={() => {
                                 navigator.clipboard.writeText(content);
                                 toast.success("Copied!");
                             }}
                             className='flex items-center gap-2 px-5 py-2.5 bg-indigo-50 text-indigo-600 rounded-xl font-bold hover:bg-indigo-100 transition-colors shadow-sm'
-                         >
+                        >
                             <Copy className='w-4 h-4' /> Copy Content
-                         </button>
+                        </button>
                     </div>
                     <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100 ring-1 ring-black/5">
                         <div className='bg-gray-50/50 px-10 py-5 border-b border-gray-100 flex items-center justify-between'>
-                             <div className='flex items-center gap-2'>
+                            <div className='flex items-center gap-2'>
                                 <Sparkles className='w-4 h-4 text-indigo-500' />
                                 <span className='text-[11px] font-black uppercase tracking-[0.2em] text-gray-400'>Intelligence output</span>
-                             </div>
-                             <div className='flex items-center gap-3'>
+                            </div>
+                            <div className='flex items-center gap-3'>
                                 <Download className='w-4 h-4 text-gray-400 hover:text-indigo-600 cursor-pointer' />
-                             </div>
+                            </div>
                         </div>
                         <div className="p-10 md:p-14 prose max-w-none text-gray-700 leading-relaxed text-lg">
                             <Markdown>{content}</Markdown>
@@ -150,43 +150,43 @@ const WriteArticle = () => {
             {/* Related Tools */}
             <div className="max-w-[1240px] mx-auto mt-40 px-6">
                 <div className='flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4'>
-                     <div>
+                    <div>
                         <h2 className="text-3xl font-bold text-gray-900 mb-3 tracking-tight border-none">Explore Related Tools</h2>
                         <p className='text-gray-500 text-[17px]'>Power up your efficiency with our suite of content generation assistants.</p>
-                     </div>
-                     <button onClick={()=>navigate('/ai')} className='text-indigo-600 font-bold hover:text-indigo-800 transition-colors bg-indigo-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
-                     </button>
+                    </div>
+                    <button onClick={() => navigate('/ai')} className='text-indigo-600 font-bold hover:text-indigo-800 transition-colors bg-indigo-50 px-6 py-2.5 rounded-full text-sm'>
+                        Back to Hub â†’
+                    </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/blog-titles')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={() => navigate('/ai/blog-titles')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
-                             <FileText className='w-8 h-8' />
+                            <FileText className='w-8 h-8' />
                         </div>
                         <h3 className="text-2xl font-bold mb-4 text-gray-800">Title Generator</h3>
                         <p className="text-gray-400 leading-relaxed">
-                            Generate multiple engaging blog titles and headlines instantly.
+                            Craft compelling, attention-grabbing headlines that drive clicks.
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/generate-images')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={() => navigate('/ai/generate-images')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
-                             <Image className='w-8 h-8' />
+                            <Image className='w-8 h-8' />
                         </div>
                         <h3 className="text-2xl font-bold mb-4 text-gray-800">Visual Prompts</h3>
                         <p className="text-gray-400 leading-relaxed">
-                            Get highly detailed visual prompts for Midjourney and DALL-E.
+                            Describe your vision and our AI will generate breathtaking visual prompts.
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/remove-object')} className="p-10 bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={() => navigate('/ai/remove-object')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
-                             <Film className='w-8 h-8' />
+                            <Film className='w-8 h-8' />
                         </div>
                         <h3 className="text-2xl font-bold mb-4 text-gray-800">Object Eraser</h3>
                         <p className="text-gray-400 leading-relaxed">
-                            Clean up your photos by removing unwanted objects with AI.
+                            Clean up your photos by removing unwanted elements with surgical precision.
                         </p>
                     </div>
                 </div>
@@ -196,3 +196,4 @@ const WriteArticle = () => {
 };
 
 export default WriteArticle;
+

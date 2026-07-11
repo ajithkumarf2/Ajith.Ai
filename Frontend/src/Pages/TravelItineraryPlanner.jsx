@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, MapPin, Globe, Compass } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, MapPin, Globe, Compass } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const TravelItineraryPlanner = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('travel-itinerary-planner', {
                 prompt: input,
                 tool: "AI Travel Itinerary & Vacation Planner"
             }, {
@@ -126,12 +126,12 @@ const TravelItineraryPlanner = () => {
                         <p className='text-gray-500 text-[17px]'>After planning your trip, manage your budget and social updates.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-sky-600 font-bold hover:text-sky-800 transition-colors bg-sky-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/budget-planner')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/budget-planner')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const TravelItineraryPlanner = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/social-media-bio-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/social-media-bio-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <MapPin className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const TravelItineraryPlanner = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/language-translator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/language-translator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Globe className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const TravelItineraryPlanner = () => {
 };
 
 export default TravelItineraryPlanner;
+
+

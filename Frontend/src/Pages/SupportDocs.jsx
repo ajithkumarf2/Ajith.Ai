@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, LifeBuoy, Target, FileText } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, LifeBuoy, Target, FileText } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const SupportDocs = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('support-docs', {
                 prompt: input,
                 tool: "Support Docs Creator - User Satisfaction Pro"
             }, {
@@ -126,12 +126,12 @@ const SupportDocs = () => {
                         <p className='text-gray-500 text-[17px]'>Once documentation is created, ensure common questions are covered.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-cyan-600 font-bold hover:text-cyan-800 transition-colors bg-cyan-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/faq-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/faq-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const SupportDocs = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/user-manual-writing')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/user-manual-writing')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileText className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const SupportDocs = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/quality-audit-form')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/quality-audit-form')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ArrowRight className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const SupportDocs = () => {
 };
 
 export default SupportDocs;
+
+

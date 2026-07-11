@@ -1044,7 +1044,7 @@ export const AiToolsData = [
         description: 'Visualize your website content by providing image prompts in your chosen artistic style.',
         Icon: ImageIcon,
         bg: { from: '#f1c40f', to: '#f39c12' },
-        path: '/ai/landing-page-image',
+        path: '/ai/landing-page-visualizer',
         category: 'Website Content'
     },
     {
@@ -1052,7 +1052,7 @@ export const AiToolsData = [
         description: 'Create informative and captivating service webpage content that perfectly markets your products.',
         Icon: FileText,
         bg: { from: '#2ecc71', to: '#27ae60' },
-        path: '/ai/individual-service',
+        path: '/ai/full-service-page',
         category: 'Website Content'
     },
     {
@@ -1068,7 +1068,7 @@ export const AiToolsData = [
         description: 'Write a comprehensive About Us page covering company journey, goals, and team introduction.',
         Icon: Users,
         bg: { from: '#3498db', to: '#2980b9' },
-        path: '/ai/about-us',
+        path: '/ai/about-us-builder',
         category: 'Website Content'
     },
     {
@@ -1076,7 +1076,7 @@ export const AiToolsData = [
         description: 'Craft SEO-friendly service pages that resonate with your audience in any language.',
         Icon: Search,
         bg: { from: '#9b59b6', to: '#8e44ad' },
-        path: '/ai/service-page-content',
+        path: '/ai/seo-service-page',
         category: 'Website Content'
     },
     {
@@ -1117,7 +1117,7 @@ export const AiToolsData = [
         description: 'Craft engaging content using the Solution-Savings-Social Proof model.',
         Icon: TicketCheckIcon,
         bg: { from: '#3498db', to: '#2980b9' },
-        path: '/ai/solution-savings-social-proof',
+        path: '/ai/solution-savings-proof',
         category: 'Marketing Models'
     },
     {
@@ -1189,7 +1189,7 @@ export const AiToolsData = [
         description: 'Use the Star-Story-Solution framework to create captivating markdown content.',
         Icon: Star,
         bg: { from: '#e6d4d3', to: '#9682ee' },
-        path: '/ai/three-ss-model',
+        path: '/ai/3ss-model',
         category: 'Marketing Models'
     },
     {
@@ -1197,7 +1197,7 @@ export const AiToolsData = [
         description: 'Create impactful narratives using the Picture-Promise-Prove-Push framework.',
         Icon: PenTool,
         bg: { from: '#4E8CF2', to: '#6E49F1' },
-        path: '/ai/four-ps-model',
+        path: '/ai/4ps-narrative',
         category: 'Marketing Models'
     },
     {
@@ -1695,7 +1695,7 @@ export const AiToolsData = [
         title: 'YT Description (Tutorials)',
         description: 'Specialized SEO descriptions for your long-form tutorial videos on YouTube.',
         Icon: Youtube,
-        bg: { from: '#B91C1C', to: '#991B1B' },
+        bg: { from: '#B91C1C', to: '#f774b1' },
         path: '/ai/yt-description-tutorial',
         category: 'Extras'
     },
@@ -1703,7 +1703,7 @@ export const AiToolsData = [
         title: 'Emoji Puzzle',
         description: 'This tool generates fun and challenging emoji-based quizzes, perfect for engaging audiences.',
         Icon: Puzzle,
-        bg: { from: '#fbc2eb', to: '#a6c1ee' },
+        bg: { from: '#f3a3dc', to: '#a6c1ee' },
         path: '/ai/emoji-puzzle',
         category: 'Quiz'
     },

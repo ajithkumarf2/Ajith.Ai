@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, Mail } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, Mail } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const LetterWriter = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('letter-writer', {
                 prompt: input,
                 tool: 'letter_writer'
             }, {
@@ -102,3 +102,4 @@ const LetterWriter = () => {
 };
 
 export default LetterWriter;
+

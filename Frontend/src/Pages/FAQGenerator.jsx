@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, HelpCircle, Target, FileText } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, HelpCircle, Target, FileText } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const FAQGenerator = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('faq-generator', {
                 prompt: input,
                 tool: "FAQ Generator - User Information Expert"
             }, {
@@ -126,12 +126,12 @@ const FAQGenerator = () => {
                         <p className='text-gray-500 text-[17px]'>Once FAQs are ready, build support docs or use them in voice assistants.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-blue-600 font-bold hover:text-blue-800 transition-colors bg-blue-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/support-docs')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/support-docs')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const FAQGenerator = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/customer-objections')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/customer-objections')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ArrowRight className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const FAQGenerator = () => {
 };
 
 export default FAQGenerator;
+
+

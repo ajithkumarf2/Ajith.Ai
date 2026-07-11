@@ -1,4 +1,4 @@
-import React from 'react'
+﻿import React from 'react'
 import {Outlet, useNavigate, useLocation} from 'react-router-dom'
 import { assets } from '../assets/assets'
 import { SignIn, useUser, Protect } from '@clerk/clerk-react'
@@ -21,7 +21,7 @@ const Layout = () => {
         <div className='flex items-center gap-10'>
             <div 
               className='cursor-pointer flex items-center gap-2' 
-              onClick={()=> navigate('/')}
+              onClick={()=> navigate('/ai/')}
             >
                 <img className='w-40 h-20' src={assets.logo_icon || assets.logo} alt="logo" />
             </div>
@@ -59,3 +59,4 @@ const Layout = () => {
 }
 
 export default Layout
+

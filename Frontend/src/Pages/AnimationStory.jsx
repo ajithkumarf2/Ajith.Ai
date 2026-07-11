@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, FileText, Target, Video } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, FileText, Target, Video } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const AnimationStory = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('animation-story', {
                 prompt: input,
                 tool: "Animation Video Story - Scriptwriter Pro"
             }, {
@@ -53,7 +53,7 @@ const AnimationStory = () => {
                     Animation Story Generator
                 </h1>
                 <p className="text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
-                    This tool transforms your basic story idea into a fully structured, professional-quality animation script, ready for production — all based on your style, duration, and characters.
+                    This tool transforms your basic story idea into a fully structured, professional-quality animation script, ready for production â€” all based on your style, duration, and characters.
                 </p>
             </div>
 
@@ -126,12 +126,12 @@ const AnimationStory = () => {
                         <p className='text-gray-500 text-[17px]'>Once you have a script, finalize the shots and visuals.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-cyan-600 font-bold hover:text-cyan-800 transition-colors bg-cyan-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/animation-breakdown')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/animation-breakdown')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Camera className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const AnimationStory = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/character-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/character-generator')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ArrowRight className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const AnimationStory = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/animation-ideas')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/animation-ideas')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Lightbulb className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const AnimationStory = () => {
 };
 
 export default AnimationStory;
+
+

@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, ImagePlay } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, ImagePlay } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const RealisticPortraits = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('realistic-portraits', {
                 prompt: input,
                 tool: 'image_prompt_portrait_prompts'
             }, {
@@ -105,3 +105,4 @@ const RealisticPortraits = () => {
 };
 
 export default RealisticPortraits;
+

@@ -1,4 +1,4 @@
-import { Sparkles, Copy, Download, ArrowRight, MessageSquare, Target, FileText } from 'lucide-react'
+﻿import { Sparkles, Copy, Download, ArrowRight, MessageSquare, Target, FileText } from 'lucide-react'
 import React, { useState } from 'react'
 import axios from 'axios'
 import { useAuth } from '@clerk/clerk-react';
@@ -20,7 +20,7 @@ const CustomerReviewResponse = () => {
         e.preventDefault();
         try {
             setLoading(true)
-            const { data } = await axios.post('/writing-assistant', {
+            const { data } = await axios.post('customer-review-response', {
                 prompt: input,
                 tool: "Customer Review Response - Engagement Specialist"
             }, {
@@ -126,12 +126,12 @@ const CustomerReviewResponse = () => {
                         <p className='text-gray-500 text-[17px]'>After responding, address ongoing objections or audit your quality.</p>
                      </div>
                      <button type="button" onClick={()=>navigate('/ai')} className='text-rose-600 font-bold hover:text-rose-800 transition-colors bg-rose-50 px-6 py-2.5 rounded-full text-sm'>
-                        Back to Hub →
+                        Back to Hub â†’
                      </button>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div onClick={()=>navigate('/customer-objections')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/customer-objections')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <Sparkles className='w-8 h-8' />
                         </div>
@@ -141,7 +141,7 @@ const CustomerReviewResponse = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/canned-responses')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/canned-responses')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <FileText className='w-8 h-8' />
                         </div>
@@ -151,7 +151,7 @@ const CustomerReviewResponse = () => {
                         </p>
                     </div>
 
-                    <div onClick={()=>navigate('/quality-audit-form')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
+                    <div onClick={()=>navigate('/ai/quality-audit-form')} className="p-10 bg-white rounded-4xl border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-3 transition-all cursor-pointer group">
                         <div className='w-16 h-16 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center mb-8 group-hover:scale-110 transition-all'>
                              <ArrowRight className='w-8 h-8' />
                         </div>
@@ -167,3 +167,5 @@ const CustomerReviewResponse = () => {
 };
 
 export default CustomerReviewResponse;
+
+
